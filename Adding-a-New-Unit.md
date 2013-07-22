@@ -68,5 +68,34 @@ Nanogram,
 ...
 ```
 
-### 8. Create pull request
+### 8. Add dynamic conversion switch-cases
+In [UnitConverter.cs](https://github.com/InitialForce/UnitsNet/blob/master/Src/UnitsNet/UnitConverter.cs), there are two switch() statements you need to extend with the new unit.
+```C#
+private static bool TryConvertMass(double value, Unit fromUnit, Unit toUnit, out double newValue)
+{
+    switch (fromUnit)
+    {
+    ...
+    case Unit.Nanogram:
+        newValue = Convert(Mass.FromNanograms(value), toUnit);
+        return true;
+    ...
+    }
+}
+```
+```C#
+private static double Convert(Mass m, Unit toUnit)
+{
+    switch (toUnit)
+    {
+    ...
+    case Unit.Nanogram:
+        return m.Nanograms;
+    ...
+    }
+}
+```
+
+
+### 9. Create pull request
 Write a short summary of what you did and what units you added. If you need assistance or have questions, the pull request is a good place to have that discussion and refine the code before it is merged.
