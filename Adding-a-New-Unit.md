@@ -9,17 +9,51 @@ If you are unsure, look at similar classes or pieces of code in the project and 
 Make sure to add the copyright notice at the top of the file if you are creating new files.
 
 ## Example: Adding Nanograms to the Existing Mass Class
-### 1. Fork and checkout the repo
+### 1. Fork and Checkout the Repo
 I assume you already know the basics of github and how forking and pull requests work.
 
-### 2. Add constant for the ratio 
-At the top of the [Mass](https://github.com/InitialForce/UnitsNet/blob/master/Src/UnitsNet/Mass.cs "Mass.cs") class, define the ratio between Nanograms and the base unit. The base unit is the only readonly field in the class, in this case Kilograms.
+### 2. Add Unit Tests
+#### [MassTests.cs](https://github.com/InitialForce/UnitsNet/blob/master/Tests/MassTests.cs "MassTests.cs")
+Conversion from base unit (kilogram) to new unit:
+```C#
+public void KilogramToMassUnits()
+{
+    ...
+    Assert.AreEqual(1E12, oneKg.Nanograms);
+    ...
+}
+```
+
+Round-trip conversion:
+```C#
+public void MassUnitsRoundTrip()
+{
+    ...
+    Assert.AreEqual(1, Mass.FromNanograms(oneKg.Nanograms).Kilograms);
+    ...
+}
+```
+
+#### [UnitConverterTests.cs](https://github.com/InitialForce/UnitsNet/blob/master/Tests/UnitConverterTests.cs "UnitConverterTests.cs")
+Dynamic unit conversion:
+```C#
+public void KilogramToMassUnits()
+{
+    ...
+    Assert.AreEqual(1E12, UnitConverter.Convert(1, Unit.Kilogram, Unit.Nanogram), Delta);
+    ...
+}
+```
+
+### 3. Implement Nanograms in [Mass.cs](https://github.com/InitialForce/UnitsNet/blob/master/Src/UnitsNet/Mass.cs "Mass.cs")
+#### Add Constant for the Ratio 
+At the top, define the ratio between nanograms and the base unit. The base unit is the only readonly field in the class, in this case Kilograms.
 ```C#
 private const double NanogramsToKilogramsRatio = 1E-12;
 ```
 This ratio says that 1 nanogram equals 10<sup>-12</sup> or 0.000000000001 kilograms.
 
-### 3. Add Nanograms property (plural)
+#### Add Nanograms Property (plural)
 Divide the base unit with the constant to get the nanogram representation of the mass.
 Add a short documentation on what the unit means and if possible link to a source that explains the unit in more detail.
 ```C#
@@ -32,7 +66,7 @@ public double Nanograms
     get { return Kilograms/NanogramsToKilogramsRatio; }
 }
 ```
-### 4. Add FromNanograms() method (plural)
+#### Add FromNanograms() Method (plural)
 Multiply the nanogram value with the constant to get the base unit (kilogram) representation, used to create an instance of Mass.
 ```C#
 /// <summary>
@@ -45,57 +79,49 @@ public static Mass FromNanograms(double ng)
 }
 ```
 
-### 5. Add unit test for kilograms to nanograms
-In [MassTests.cs](https://github.com/InitialForce/UnitsNet/blob/master/Tests/MassTests.cs "MassTests.cs") under KilogramToMassUnits(), add:
-```C#
-Assert.AreEqual(1E12, oneKg.Nanograms);
-```
-This double checks that, yes, one kilogram equals 10<sup>12</sup> nanograms.
+### 4. Add Unit Enumeration in [Unit.cs](https://github.com/InitialForce/UnitsNet/blob/master/Src/UnitsNet/Unit.cs "Unit.cs")
 
-### 6. Add unit test for kilograms to nanograms and back
-In [MassTests.cs](https://github.com/InitialForce/UnitsNet/blob/master/Tests/MassTests.cs "MassTests.cs") under MassUnitsRoundTrip(), add:
+Add a new enumeration for the nanogram unit, near the related units and in the order of increasing magnitude for groups of units where that makes sense.
 ```C#
-Assert.AreEqual(1, Mass.FromNanograms(oneKg.Nanograms).Kilograms);
-```
-
-### 7. Add unit enumeration (singular)
-In [Unit.cs](https://github.com/InitialForce/UnitsNet/blob/master/Src/UnitsNet/Unit.cs "Unit.cs"), under Mass near related units, add:
-```C#
-...
-Milligram,
-Microgram,
-Nanogram,
-...
+public enum Unit
+{
+    ...
+    Milligram,
+    Microgram,
+    Nanogram,
+    ...
+}
 ```
 
-### 8. Add dynamic conversion switch-cases
-In [UnitConverter.cs](https://github.com/InitialForce/UnitsNet/blob/master/Src/UnitsNet/UnitConverter.cs), there are two switch() statements you need to extend with the new unit.
+### 5. Implement Dynamic Conversion From/To the New Unit in [UnitConverter.cs](https://github.com/InitialForce/UnitsNet/blob/master/Src/UnitsNet/UnitConverter.cs)
+
+#### Add Switch-Case in TryConvertMass()
 ```C#
 private static bool TryConvertMass(double value, Unit fromUnit, Unit toUnit, out double newValue)
 {
     switch (fromUnit)
     {
-    ...
-    case Unit.Nanogram:
-        newValue = Convert(Mass.FromNanograms(value), toUnit);
-        return true;
-    ...
+        ...
+        case Unit.Nanogram:
+            newValue = Convert(Mass.FromNanograms(value), toUnit);
+            return true;
+        ...
     }
 }
 ```
+#### Add Switch-Case in Convert() for Mass
 ```C#
 private static double Convert(Mass m, Unit toUnit)
 {
     switch (toUnit)
     {
-    ...
-    case Unit.Nanogram:
-        return m.Nanograms;
-    ...
+        ...
+        case Unit.Nanogram:
+            return m.Nanograms;
+        ...
     }
 }
 ```
 
-
-### 9. Create pull request
+### 6. Create pull request
 Write a short summary of what you did and what units you added. If you need assistance or have questions, the pull request is a good place to have that discussion and refine the code before it is merged.
