@@ -4,7 +4,7 @@ So you want to add a new class of units? Great! Let me show you how.
 Let's assume this class didn't already exist, and you want to add units like square meters, square inch and so on. 
 
 Note:
-Please read Adding a New Unit first as this article will only cover the extra steps needed.
+Please read [Adding a New Unit](https://github.com/InitialForce/UnitsNet/wiki/Adding-a-New-Unit) first as this article will only cover the extra steps needed.
 
 ## UnitConverterTests.cs
 Test dynamic conversion from the base unit (square meters) to all the other area units.
