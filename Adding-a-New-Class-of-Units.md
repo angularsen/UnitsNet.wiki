@@ -52,3 +52,19 @@ EqualsReturnsFalseOnNull
 EqualsReturnsFalseOnTypeMismatch
 SquareMetersToAreaUnits
 ```
+
+## Area.cs
+The easiest is to copy the struct from one of the other units and modify it.
+
+Here are some things to keep in mind:
+* Struct, not class.
+* Immutable, base unit should be a readonly field.
+* Inherit IComparable, IComparable<T>
+* Define conversion constants near the top of the struct.
+* Use #regions
+* Implement unit conversion getter-properties.
+* Implement static Min, Max, Zero properties if it makes sense.
+* Implement static FromXXX() construction methods, similar to what TimeSpan does.
+* Implement all arithmetic operators that make sense.
+* Implement Equals, GetHashCode and CompareTo methods.
+* Implement ToString() and use US English culture for the abbreviation or character for the unit.
