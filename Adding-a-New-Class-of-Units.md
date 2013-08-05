@@ -67,4 +67,4 @@ Here are some things to keep in mind:
 * Implement static FromXXX() construction methods, similar to what TimeSpan does.
 * Implement all arithmetic operators that make sense.
 * Implement Equals, GetHashCode and CompareTo methods.
-* Implement ToString() and use US English culture for the abbreviation or character for the unit.
+* Implement ToString() and use US English culture for the abbreviation or character of the unit.
