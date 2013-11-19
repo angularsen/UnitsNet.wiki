@@ -1,7 +1,5 @@
-So you want to add a unit that is not yet included in Units.NET? 
+So you want to add a unit or unit class that is not yet included in Units.NET? 
 Great! Let me show you how.
-
-If you are looking for how to add a new class of units, such as Length, Mass and Temperature, then go [here](https://github.com/InitialForce/UnitsNet/wiki/Adding-a-New-Class-of-Units).
 
 ## Code Style
 * Follow the code style of the existing code.
@@ -15,7 +13,7 @@ I assume you already know the basics of GitHub. If not, take a look here:
 
 If you still have any questions, please don't hesitate to contact me.
 
-## Quick Summary
+## Quick Summary of Steps
 Units.NET uses [T4 templates](http://www.hanselman.com/blog/T4TextTemplateTransformationToolkitCodeGenerationBestKeptVisualStudioSecret.aspx) to simplify the process of adding new units and unit classes.
 
 1. Add unit class attribute if not already exists
@@ -39,21 +37,25 @@ Adding the unit enum to [Unit.cs](https://github.com/InitialForce/UnitsNet/blob/
 * Tag the unit enum with the correct unit class **attribute**, see examples below.
 * Use **singular form** when naming the unit enum, such as Meter, Kilometer and Pascal.
 * Each class of units is wrapped in a **#region**, such as Length, Mass and Temperature.
-* **Group** units by metric, imperial, US or other with a comment title.
+* **Group** units by metric, imperial, US or other and add title as **comment**.
 * Order the units of each group by either
   * **descending scale** where that is intuitive, such as for Tonne, Kilogram, Hectogram mass units or..
   * **alphabetically** if the scale order is not intuitive, such as Atmosphere, Bar, Torr.
 
 ## Understanding Unit Attributes
-All unit classes have their own unit attribute, such as LengthAttribute and MassAttribute. This is used to tag unit enum values in order to include them when generating code and test code.
+All unit classes have their own unit attribute, such as [LengthAttribute](https://github.com/InitialForce/UnitsNet/blob/master/Src/UnitsNet/Attributes/Attributes.cs). This is used to tag unit enums so they are included when generating code and test code.
 
-As an example, when adding Kilometer unit enum tagged with [Length] attribute, this will cause the following changes when regenerating:
-* Length: Add Kilometers property and FromKilometers() method.
-* UnitConverter: Add switch-cases for converting to/from Kilometer in Convert() and TryConvert() methods.
-* UnitConverterTests: Add test cases for converting to/from Kilometer unit using Convert/TryConvert.
-* LengthTestsBase: Add abstract KilometersInOneMeter getter property, to be manually implemented in LengthTests, as well as add test cases for Kilometers property and FromKilometers() method.
+### What is Generated
+As an example, when adding the Kilometer unit enum tagged with the `[Length]` attribute, this will cause the following changes when regenerating:
 
-The unit attribute has a few properties that are important when generating code, but only a few of them are set per unit value.
+Implementations:
+* [Length](https://github.com/InitialForce/UnitsNet/blob/master/Src/UnitsNet/Generated%20Code/LengthUnit.g.cs): Add `Kilometers` property and `FromKilometers()` method.
+* [UnitConverter](https://github.com/InitialForce/UnitsNet/blob/master/Src/UnitsNet/Generated%20Code/UnitConverter.g.cs): Add switch-cases for dynamically converting to/from kilometers in `Convert()` and `TryConvert()` methods.
+
+Tests:
+* [UnitConverterTests](https://github.com/InitialForce/UnitsNet/blob/master/Tests/Generated%20Code/UnitConverterTests.g.cs): Add test cases for converting to/from kilometers using `Convert()` and `TryConvert()`.
+* [LengthTestsBase](https://github.com/InitialForce/UnitsNet/blob/master/Tests/Generated%20Code/LengthTestsBase.g.cs): Add `abstract KilometersInOneMeter { get; }`, to be manually implemented in `LengthTests`, as well as add test cases for `Kilometers` property and `FromKilometers()` method.
+* [UnitValueTests](https://github.com/InitialForce/UnitsNet/blob/master/Tests/Generated%20Code/UnitValueTests.g.cs): Add test cases for dynamically converting to/from kilometers in [UnitValue](https://github.com/InitialForce/UnitsNet/blob/master/Src/UnitsNet/UnitValue.cs) representation.
 
 ### Examples of Using Attributes
 ```C#
@@ -74,7 +76,7 @@ public enum Unit
 
 #### Linear functions ####
 
-Certain units, such as temperature units, have a linear function `y=ax+b` when converting between them. For example, converting to Fahrenheit to Kelvin (the base unit) has the following equation:
+Certain units, such as temperature units, have a linear function `y=ax+b` when converting between them. For example, converting Fahrenheit to Kelvin (the base unit) has the following equation:
 `[K] = ([°F] + 459.67) × 5⁄9` (source: [wikipedia](http://en.wikipedia.org/wiki/Conversion_of_units_of_temperature))
 
 The `[Temperature]` attribute has two numerical inputs, `slope` and `offset`, that correspond to `a` and `b` respectively in the linear function. To define the Fahrenheit unit, we must first convert its equation to the form `y=ax+b` with `y` as the value in the base unit.
@@ -94,4 +96,5 @@ The resulting Fahrenheit unit enum:
 ```C#
 [Temperature(slope: 5d/9, offset: 459.67*5d/9, pluralName: "DegreesFahrenheit")] DegreeFahrenheit,
 ```
-Note the 'd' postfix to ensure double is used and not integer when dividing numbers.
+
+Note the `d` postfix on numbers to avoid [integer division](http://stackoverflow.com/a/10851301/134761).
