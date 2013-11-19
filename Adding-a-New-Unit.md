@@ -18,14 +18,18 @@ If you still have any questions, please don't hesitate to contact me.
 ## Quick Summary
 Units.NET uses [T4 templates](http://www.hanselman.com/blog/T4TextTemplateTransformationToolkitCodeGenerationBestKeptVisualStudioSecret.aspx) to simplify the process of adding new units and unit classes.
 
-1. Add unit enum values in [Unit.cs](https://github.com/InitialForce/UnitsNet/blob/master/Src/UnitsNet/Units.cs). See below for examples.
-2. Regenerate implementations
+1. Add unit class attribute if not already exists
+  * Derive from UnitAttribute and place in Attributes.cs
+  * Use first paragraph of Wikipedia description or similar as XmlDocSummary value.
+  * Choose the default SI or metric unit as BaseUnit.
+2. Add unit enums to [Unit.cs](https://github.com/InitialForce/UnitsNet/blob/master/Src/UnitsNet/Units.cs). See below for examples.
+3. Regenerate implementations
   1. Build all
   2. Right click and click "Run Custom Tool" on _UnitsNet.net35\Generated Code\\_\_Regenerate.tt
-3. Regenerate tests
+4. Regenerate tests
   1. Build all
   2. "Run Custom Tool" on all .tt template files in _UnitsNet.Tests.net35\Generated Code\_ (you can multi-select).
-4. Implement missing test cases
+5. Implement missing test cases
   1. You should have one or more compile errors by now. 
   2. Override the missing abstract properties in the unit test classes you added units for, for example _UnitsNet.Tests.net35\Custom Code\MassTests.cs_.
 
