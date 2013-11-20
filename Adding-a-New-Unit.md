@@ -70,11 +70,11 @@ public enum Unit
     // ...
 }
 ```
-1) and 2) are identical and 2) is the preferred form when plural name and offset is not needed.
+Lines 1 and 2 are identical and the latter is the preferred form when plural name and offset is not needed.
 
 **Slope** is the only required parameter. For most conversions this is the constant you multiply the unit by to convert to the base unit. So for Kilometer unit, we multiply kilometers by 1000, or 1e3, to get meters for the same length. The term slope comes from [linear functions](http://en.wikipedia.org/wiki/Linear_function) of the form `y = ax+b` and is used when converting between units such as temperature. See example below.
 
-**Plural name** is optional and defaults to appending "s" to the unit name. #3 shows an example where specifying plural name is necessary, because Celsiuss is not a valid plural form.
+**Plural name** is optional and defaults to appending "s" to the unit name. Line 3 in the code above shows an example where specifying plural name is necessary, because Celsiuss is not a valid plural form.
 
 #### Linear functions ####
 
