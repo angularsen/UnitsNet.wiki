@@ -72,7 +72,7 @@ public enum Unit
 ```
 Lines 1 and 2 are identical and the latter is the preferred form when plural name and offset is not needed.
 
-**Slope** is the only required parameter. For most conversions this is the constant you multiply the unit by to convert to the base unit. So for Kilometer unit, we multiply kilometers by 1000, or 1e3, to get meters for the same length. The term slope comes from [linear functions](http://en.wikipedia.org/wiki/Linear_function) of the form `y = ax+b` and is used when converting between units such as temperature, but for most conversions `b=0` and that leaves the slope constant `a` as our conversion factor. See example on linear functions for temperature units below.
+**Slope** is the only required parameter. For most conversions this is the constant you multiply the unit by to convert to the base unit. So for Kilometer unit, we multiply kilometers by 1000, or 1e3, to get meters for the same length. The term slope comes from [linear functions](http://en.wikipedia.org/wiki/Linear_function) of the form `y = ax+b`, which is used internally to convert between units. However, for simple conversions when multiplying by a factor, that means `b=0` and so the slope constant `a` equals the conversion factor. See example on linear functions for temperature units below.
 
 **Plural name** is optional and defaults to appending "s" to the unit name. Line 3 in the code above shows an example where specifying plural name is necessary, because Celsiuss is not a valid plural form.
 
