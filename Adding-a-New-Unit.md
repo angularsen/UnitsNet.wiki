@@ -23,13 +23,13 @@ Units.NET uses [T4 templates](http://www.hanselman.com/blog/T4TextTemplateTransf
 2. Add unit enums to [Unit.cs](https://github.com/InitialForce/UnitsNet/blob/master/Src/UnitsNet/Units.cs). See below for examples.
 3. Regenerate implementations
   1. Build all
-  2. Right click and click "Run Custom Tool" on _UnitsNet.net35\Generated Code\\_\_Regenerate.tt
+  2. "Run Custom Tool" on all .tt template files in _UnitsNet.net35\GeneratedCode\_ (you can multi-select).
 4. Regenerate tests
   1. Build all
-  2. "Run Custom Tool" on all .tt template files in _UnitsNet.Tests.net35\Generated Code\_ (you can multi-select).
+  2. "Run Custom Tool" on all .tt template files in _UnitsNet.Tests.net35\GeneratedCode\_ (you can multi-select).
 5. Implement missing test cases
   1. You should have one or more compile errors by now. 
-  2. Override the missing abstract properties in the unit test classes you added units for, for example _UnitsNet.Tests.net35\Custom Code\MassTests.cs_.
+  2. Override the missing abstract properties in the unit test classes you added units for. If you added mass units this would be _UnitsNet.Tests.net35\CustomCode\MassTests.cs_.
 
 ## Units.cs Code Style
 Adding the unit enum to [Unit.cs](https://github.com/InitialForce/UnitsNet/blob/master/Src/UnitsNet/Unit.cs "Unit.cs") is just about the only coding you will do, and it is very important to get it right. 
