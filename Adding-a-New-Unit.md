@@ -23,7 +23,7 @@ Example commit: [Added microgram and nanogram mass units.](https://github.com/In
 
 1. Add unit class attribute if not already exists
   * Derive from UnitAttribute and place in Attributes.cs
-  * Use first paragraph of Wikipedia description or similar as XmlDocSummary value.
+  * Use first paragraph of Wikipedia description or similar as XmlDoc summary.
   * Choose the default SI or metric unit as BaseUnit.
 2. Add unit enums to [Unit.cs](https://github.com/InitialForce/UnitsNet/blob/master/Src/UnitsNet/Units.cs). See below for examples.
 3. Regenerate implementations
