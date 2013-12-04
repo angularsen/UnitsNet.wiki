@@ -16,7 +16,10 @@ If you still have any questions, please don't hesitate to contact me.
 ## Quick Summary of Steps
 Units.NET uses [T4 templates](http://www.hanselman.com/blog/T4TextTemplateTransformationToolkitCodeGenerationBestKeptVisualStudioSecret.aspx) to simplify the process of adding new units and unit classes.
 
-See example commit: [Added microgram and nanogram mass units.](https://github.com/InitialForce/UnitsNet/commit/817709fc4ab961f4048850509681363f03c8523e)
+Requirements:
+* Visual Studio 2010 or later
+
+Example commit: [Added microgram and nanogram mass units.](https://github.com/InitialForce/UnitsNet/commit/817709fc4ab961f4048850509681363f03c8523e)
 
 1. Add unit class attribute if not already exists
   * Derive from UnitAttribute and place in Attributes.cs
