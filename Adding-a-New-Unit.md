@@ -21,20 +21,21 @@ Requirements:
 
 Example commit: [Added microgram and nanogram mass units.](https://github.com/InitialForce/UnitsNet/commit/817709fc4ab961f4048850509681363f03c8523e)
 
-1. Add unit class attribute if not already exists
+1. **Add unit class attribute** if not already exists
   * Derive from UnitAttribute and place in Attributes.cs
   * Use first paragraph of Wikipedia description or similar in XML doc \<summary\> tag.
-  * Choose the default SI or metric unit as BaseUnit.
-2. Add unit enums to [Unit.cs](https://github.com/InitialForce/UnitsNet/blob/master/Src/UnitsNet/Units.cs). See below for examples.
-3. Regenerate implementations
+  * Choose a BaseUnit, preferably the default SI or metric unit.
+2. **Add unit enums** to [Unit.cs](https://github.com/InitialForce/UnitsNet/blob/master/Src/UnitsNet/Units.cs). See below for examples.
+3. **Regenerate implementations**
   1. Build all
   2. "Run Custom Tool" on all .tt template files in _UnitsNet.net35\GeneratedCode\_ (you can multi-select).
-4. Regenerate tests
+  3. Optional, reload solution or projects to fix any missing newly generated files in the other projects. **Do not** manually include them as it will overwrite the projects' include definitions.
+4. **Regenerate tests**
   1. Build all
   2. "Run Custom Tool" on all .tt template files in _UnitsNet.Tests.net35\GeneratedCode\_ (you can multi-select).
-5. Implement missing test cases
-  1. You should have one or more compile errors by now. 
-  2. Override the missing abstract properties in the unit test classes you added units for. If you added mass units this would be _UnitsNet.Tests.net35\CustomCode\MassTests.cs_.
+  3. Implement missing test cases
+    1. You should have one or more compile errors by now. 
+    2. Override the missing abstract properties in the unit test classes you added units for. If you added mass units this would be _UnitsNet.Tests.net35\CustomCode\MassTests.cs_.
 
 ## Units.cs Code Style
 Adding the unit enum to [Unit.cs](https://github.com/InitialForce/UnitsNet/blob/master/Src/UnitsNet/Unit.cs "Unit.cs") is just about the only coding you will do, and it is very important to get it right. 
