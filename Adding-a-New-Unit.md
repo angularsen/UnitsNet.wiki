@@ -36,6 +36,11 @@ Example commit: [Added microgram and nanogram mass units.](https://github.com/In
   3. Implement missing test cases
     1. You should have one or more compile errors by now. 
     2. Override the missing abstract properties in the unit test classes you added units for. If you added mass units this would be _UnitsNet.Tests.net35\CustomCode\MassTests.cs_.
+5. **Add unit abbrevations**
+  1. Add unit abbreviations in UnitSystem.CreateCultureInvariants()
+  2. Optionally add localization for other languages. I do not require this, but it's great if you do.
+6. **Run tests**
+  1. Make sure all the tests pass. You need NUnit, ReSharper or similar tool to run. The only exceptions are localization tests for other languages. I consider these optional for now as they are actively maintained by members native to the languages.
 
 ## Units.cs Code Style
 Adding the unit enum to [Unit.cs](https://github.com/InitialForce/UnitsNet/blob/master/Src/UnitsNet/Unit.cs "Unit.cs") is just about the only coding you will do, and it is very important to get it right. 
