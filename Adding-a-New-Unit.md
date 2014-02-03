@@ -34,8 +34,9 @@ Example commit: [Added microgram and nanogram mass units.](https://github.com/In
   1. Build all
   2. "Run Custom Tool" on all .tt template files in _UnitsNet.Tests.net35\GeneratedCode\_ (you can multi-select).
   3. Implement missing test cases
-    1. You should have one or more compile errors by now. 
-    2. Override the missing abstract properties in the unit test classes you added units for. If you added mass units this would be _UnitsNet.Tests.net35\CustomCode\MassTests.cs_.
+    1. If you added a unit class (MyUnit) in step 1, add a corresponding class MyUnitTests in CustomCode folder and inherit from MyUnitTestsBase.
+    2. You should have one or more compile errors by now. 
+    3. Override the missing abstract properties in the unit test classes you added units for. If you added mass units this would be _UnitsNet.Tests.net35\CustomCode\MassTests.cs_.
 5. **Add unit abbrevations**
   1. Add unit abbreviations in UnitSystem.CreateCultureInvariants()
   2. Optionally add localization for other languages. I do not require this, but it's great if you do.
