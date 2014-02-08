@@ -25,7 +25,7 @@ Example commit: [Added microgram and nanogram mass units.](https://github.com/In
   * Derive from UnitAttribute and place in Attributes.cs
   * Use first paragraph of Wikipedia description or similar in XML doc \<summary\> tag.
   * Choose a BaseUnit, preferably the default SI or metric unit.
-2. **Add unit enums** to [Unit.cs](https://github.com/InitialForce/UnitsNet/blob/master/Src/UnitsNet/Units.cs). See below for examples.
+2. **Add unit enums** to the respective unit enum type in the [Units folder](https://github.com/InitialForce/UnitsNet/blob/develop/Src/UnitsNet/Units/). See below for examples.
 3. **Regenerate implementations**
   1. Build all
   2. "Run Custom Tool" on all .tt template files in _UnitsNet.net35\GeneratedCode\_ (you can multi-select).
@@ -41,7 +41,7 @@ Example commit: [Added microgram and nanogram mass units.](https://github.com/In
   1. Make sure all the tests pass. You need NUnit, ReSharper or similar tool to run. The only exceptions are localization tests for other languages. I consider these optional for now as they are actively maintained by members native to the languages.
 
 ## Units.cs Code Style
-Adding the unit enum to [Unit.cs](https://github.com/InitialForce/UnitsNet/blob/master/Src/UnitsNet/Unit.cs "Unit.cs") is just about the only coding you will do, and it is very important to get it right. 
+Adding the unit enum to [Unit.cs](https://github.com/InitialForce/UnitsNet/blob/develop/Src/UnitsNet/Unit.cs "Unit.cs") is just about the only coding you will do, and it is very important to get it right. 
 
 * Tag the unit enum with the correct unit class **attribute**, see examples below.
 * Use **singular form** when naming the unit enum, such as Meter, Kilometer and Pascal.
@@ -52,19 +52,19 @@ Adding the unit enum to [Unit.cs](https://github.com/InitialForce/UnitsNet/blob/
   * **alphabetically** if the scale order is not intuitive, such as Atmosphere, Bar, Torr.
 
 ## Understanding Unit Attributes
-All unit classes have their own unit attribute, such as [LengthAttribute](https://github.com/InitialForce/UnitsNet/blob/master/Src/UnitsNet/Attributes/Attributes.cs). This is used to tag unit enums so they are included when generating code and test code.
+All unit classes have their own unit attribute, such as [LengthAttribute](https://github.com/InitialForce/UnitsNet/blob/develop/Src/UnitsNet/Attributes/Attributes.cs). This is used to tag unit enums so they are included when generating code and test code.
 
 ### What is Generated
 As an example, when adding the Kilometer unit enum tagged with the `[Length]` attribute, this will cause the following changes when regenerating:
 
 Implementations:
-* [Length](https://github.com/InitialForce/UnitsNet/blob/master/Src/UnitsNet/Generated%20Code/LengthUnit.g.cs): Add `Kilometers` property and `FromKilometers()` method.
-* [UnitConverter](https://github.com/InitialForce/UnitsNet/blob/master/Src/UnitsNet/Generated%20Code/UnitConverter.g.cs): Add switch-cases for dynamically converting to/from kilometers in `Convert()` and `TryConvert()` methods.
+* [Length](https://github.com/InitialForce/UnitsNet/blob/develop/Src/UnitsNet/Generated%20Code/LengthUnit.g.cs): Add `Kilometers` property and `FromKilometers()` method.
+* [UnitConverter](https://github.com/InitialForce/UnitsNet/blob/develop/Src/UnitsNet/Generated%20Code/UnitConverter.g.cs): Add switch-cases for dynamically converting to/from kilometers in `Convert()` and `TryConvert()` methods.
 
 Tests:
-* [UnitConverterTests](https://github.com/InitialForce/UnitsNet/blob/master/Tests/Generated%20Code/UnitConverterTests.g.cs): Add test cases for converting to/from kilometers using `Convert()` and `TryConvert()`.
-* [LengthTestsBase](https://github.com/InitialForce/UnitsNet/blob/master/Tests/Generated%20Code/LengthTestsBase.g.cs): Add `abstract KilometersInOneMeter { get; }`, to be manually implemented in `LengthTests`, as well as add test cases for `Kilometers` property and `FromKilometers()` method.
-* [UnitValueTests](https://github.com/InitialForce/UnitsNet/blob/master/Tests/Generated%20Code/UnitValueTests.g.cs): Add test cases for dynamically converting to/from kilometers in [UnitValue](https://github.com/InitialForce/UnitsNet/blob/master/Src/UnitsNet/UnitValue.cs) representation.
+* [UnitConverterTests](https://github.com/InitialForce/UnitsNet/blob/develop/Tests/Generated%20Code/UnitConverterTests.g.cs): Add test cases for converting to/from kilometers using `Convert()` and `TryConvert()`.
+* [LengthTestsBase](https://github.com/InitialForce/UnitsNet/blob/develop/Tests/Generated%20Code/LengthTestsBase.g.cs): Add `abstract KilometersInOneMeter { get; }`, to be manually implemented in `LengthTests`, as well as add test cases for `Kilometers` property and `FromKilometers()` method.
+* [UnitValueTests](https://github.com/InitialForce/UnitsNet/blob/develop/Tests/Generated%20Code/UnitValueTests.g.cs): Add test cases for dynamically converting to/from kilometers in [UnitValue](https://github.com/InitialForce/UnitsNet/blob/develop/Src/UnitsNet/UnitValue.cs) representation.
 
 ### Examples of Using Attributes
 ```C#
