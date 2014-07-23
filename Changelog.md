@@ -1,3 +1,28 @@
+##v3.0.0: Clean up naming of units. Add information unit.
+
+New:
+* Add information units for bit, byte, kilobit, kilobyte, kibibit, kibibyte and so on up to exabyte
+
+**Breaking changes:**
+* Delete OtherUnit.Piece
+* Move OtherUnit.Table/Teaspoon to Volume
+* Rename Month30Days Year365Days units to Month and Year
+* Fix plural naming of Pressure.KilogramsForcePerSquareCentimeterInOnePascal
+* Fix plural naming of Ratio.PartsPer-units
+* Custom units added manually via UnitSystem.MapUnitToAbbreviation()
+
+Fixes:
+* Fall back to US English culture when parsing/getting abbreviations
+* Fall back to custom string if no abbreviation defined for unit
+
+Behind the scenes:
+* Replace T4 templates with PowerShell + JSON templates
+* Support custom tolerance per unit in tests
+* Support decimal and long base unit types (decimal used in Information unit)
+* Move code more consistently into Custom/GeneratedCode folders
+* Fix misc R# warnings
+* Match R# cleanup profile in generated code
+
 v2.0.0: 
 * **Breaking changes**: Merge UnitValue and UnitConverter into unit classes.
 * Add support for custom units. Add ratio unit.
