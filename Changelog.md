@@ -1,4 +1,4 @@
-##v3.0.0: Clean up naming of units. Add information unit.
+##3.0.0: Clean up naming of units. Add information unit.
 
 New:
 * Add information units for bit, byte, kilobit, kilobyte, kibibit, kibibyte and so on up to exabyte
@@ -23,10 +23,9 @@ Behind the scenes:
 * Fix misc R# warnings
 * Match R# cleanup profile in generated code
 
-v2.0.0: 
-* **Breaking changes**: Merge UnitValue and UnitConverter into unit classes.
-* Add support for custom units. Add ratio unit.
-
+##2.0.0: Add support for custom units. Add ratio unit.
+**Breaking changes**: 
+* Merge UnitValue and UnitConverter into unit classes.
 
 v1.13: Add mass unit (pound) (thanks @strvmarv).
 
