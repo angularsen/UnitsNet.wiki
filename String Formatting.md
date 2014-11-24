@@ -29,10 +29,10 @@ The first two `ToString()` implementations automatically format a value. Dependi
 
 | Interval | Format | Examples |
 |-----------|-----------|-------------|
-| `(-∞    ≤ x < 1e-03]` | scientific notation | 1e-04; 2.13e-05 |
-| `[1e-03 ≤ x < 1e+03]` | fixed point notation | 0.001; 0.01; 100 |
-| `[1e+03 ≤ x < 1e+06]` | fixed point notation with digit grouping  | 1,000; 10,000; 100,000 |
-| `[1e+06 ≤ x ≤   +∞)` | scientific notation | 1.1e+06; 3.14e+07 |
+| `(-∞    ≤ x < 1e-3]` | scientific notation | 1e-04; 2.13e-05 |
+| `[1e-3 ≤ x < 1e+3]` | fixed point notation | 0.001; 0.01; 100 |
+| `[1e+3 ≤ x < 1e+6]` | fixed point notation with digit grouping  | 1,000; 10,000; 100,000 |
+| `[1e+6 ≤ x ≤   +∞)` | scientific notation | 1.1e+06; 3.14e+07 |
 
 The symbols used for digit grouping and radix point are culture-sensitive. The above examples use `CultureInfo.InvariantCulture`.
 
