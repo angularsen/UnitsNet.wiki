@@ -30,7 +30,7 @@ Example pull request: [Add units of information](https://github.com/InitialForce
 5. **Run tests**
   * Make sure all the tests pass. You need NUnit, ReSharper or a similar tool to run. 
   * The only exceptions are localization tests for other languages. I consider these optional for now as they are actively maintained by members native to the languages.
-6. Send pull request
+6. **Send pull request**
 
 ## Logarithmic Units ##
 Units.NET supports logarithmic units through the use of two simple JSON attributes: `Logarithmic` and `LogarithmicScalingFactor` (optional -- assumed to be `1` if not defined). `LogarithmicScalingFactor` is used to provide a scaling factor in the logarithmic conversion. For example, a scaling factor of `2` is required when implementing the ratio of the squares of two field amplitude quantities such as voltage. In most cases `LogarithmicScalingFactor` will be `1`. 
