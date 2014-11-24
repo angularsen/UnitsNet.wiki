@@ -12,7 +12,7 @@ There are three different overloads of the ToString() method to provide a string
 ### `ToString(unit, culture, significantDigitsAfterRadix)` ###
 * `unit`: The unit to convert the base value to.
  * Ex: Length.FromMeters(1234).ToString(LengthUnit.Kilometers) // "1.23 km"
-* `culture`: An optional culture used for localization and number formatting. The default value is null.
+* `culture`: An optional culture used for localization and number formatting. The default value is null which corresponds to `InvariantCulture`.
  * Ex: Length.FromMeters(0.12).ToString(LengthUnit.Meters, new CultureInfo("de-DE")) // "0,12 m"
 * `significantDigitsAfterRadix`: An optional maximum number of significant digits to display after the radix point. The default value is 2.
  * Ex: Length.FromMeters(1.123456789).ToString(Length.Meter, null, 4) // "1.1235 m"
