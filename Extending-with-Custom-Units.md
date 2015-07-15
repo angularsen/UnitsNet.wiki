@@ -1,17 +1,38 @@
-What Does It Do?
+What does extending even mean?
 ---
-* Parse and get unit abbreviation strings for your custom units via UnitSystem
-* Optionally copy and modify the powershell scripts and JSON definition files to generate unit classes into your project folder structure, or simply write your own classes.
+Units.NET roughly consists of these parts:
+* Unit classes, like `Length` and `Force`
+* Unit enums, like `LengthUnit` and `ForceUnit`
+* `UnitSystem` for storing/looking up unit abbreviations and unit enums in various cultures, used by `ToString()` and `Parse()` in unit classes
+* JSON files for defining units, conversion functions and abbreviations
+* Powershell scripts for generating unit classes, unit enums and test code stubs
+
+Since units are classes on their own, extending is a vague term that boils down to 3 options:
+
+1. Write your unit classes and tests manually.
+2. Write your unit classes and tests manually, but add your custom unit abbreviations to UnitSystem in order to reuse it for Parse() and ToString() methods.
+3. Generate your unit classes and tests by copying the powershell scripts and writing your own unit .json files. You'll have to modify the scripts to change namespace, folder structure and possibly other things that I don't recall. 
+
+Beyond this I recommend you 
+* Follow the same naming conventions and general style of implementation
+* Use `UnitsNet.Foo` namespace, where Foo is a domain/group name for your custom units
+
+For options 2 and 3, adding custom unit abbreviations to UnitSystem is done at runtime, with something like this:
+```
+CultureInfo cultureInfo = CultureInfo.GetCultureInfo("en-US");
+UnitSystem unitSystem = UnitSystem.GetCached(cultureInfo);
+unitSystem.MapUnitToAbbreviation(FooUnit.Bar, "bar");
+
+Assert.AreEqual("bar", unitSystem.GetDefaultAbbreviation(FooUnit.Bar));
+Assert.AreEqual(FooUnit.Bar, unitSystem.Parse<FooUnit>("bar");
+```
+
+See [ToString()](https://github.com/anjdreas/UnitsNet/blob/master/UnitsNet/GeneratedCode/UnitClasses/Length.g.cs#L608) and [Parse()](https://github.com/anjdreas/UnitsNet/blob/master/UnitsNet/GeneratedCode/UnitClasses/Length.g.cs#L486) in `Length.cs` or any other unit class for how we implement these.
 
 Requirements
 ---
-The only requirement for custom units is to have an enumeration per unit class, such as the LengthUnit enum  for the Length class.
+If you intend to reuse `UnitSystem`, you need to have a unit enum for each unit class, such as the `LengthUnit` enum  for the `Length` class.
 
-How to Use
----
-TODO
-
-For preliminary info, see `Parse_ReturnsUnitMappedByCustomAbbreviationOrUndefined()` in [UnitSystemTests.cs](https://github.com/anjdreas/UnitsNet/blob/master/UnitsNet.Tests/UnitSystemTests.cs#L339).
 
 Custom Units vs Core Units
 ---
