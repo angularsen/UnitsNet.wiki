@@ -1,4 +1,4 @@
-What does extending even mean?
+What does extending with custom units even mean?
 ---
 Units.NET roughly consists of these parts:
 * Unit classes, like `Length` and `Force`
@@ -7,7 +7,7 @@ Units.NET roughly consists of these parts:
 * JSON files for defining units, conversion functions and abbreviations
 * Powershell scripts for generating unit classes, unit enums and test code stubs
 
-Since units are classes on their own, extending is a vague term that boils down to 3 options:
+Since units are classes on their own, and you are in full control of the custom unit code, extending is a vague term that boils down to 3 options:
 
 1. Write your unit classes and tests manually.
 2. Write your unit classes and tests manually, but add your custom unit abbreviations to UnitSystem in order to reuse it for Parse() and ToString() methods.
