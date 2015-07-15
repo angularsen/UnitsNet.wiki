@@ -11,7 +11,7 @@ How to Use
 ---
 TODO
 
-For preliminary info, see [https://github.com/anjdreas/UnitsNet/blob/master/UnitsNet.Tests/UnitSystemTests.cs#L199].
+For preliminary info, see `Parse_ReturnsUnitMappedByCustomAbbreviationOrUndefined()` in [UnitSystemTests.cs](https://github.com/anjdreas/UnitsNet/blob/master/UnitsNet.Tests/UnitSystemTests.cs#L339).
 
 Custom Units vs Core Units
 ---
