@@ -23,7 +23,7 @@ Example pull request: [Add units of information](https://github.com/anjdreas/Uni
 1. **Add or modify JSON file for unit class**
   * Place in [UnitsNet/Scripts/UnitDefinitions](https://github.com/anjdreas/UnitsNet/tree/master/UnitsNet/Scripts/UnitDefinitions)
   * See how other units are defined as reference
-2. **Run GenerateUnits.ps1** to generate unit classes, unit enumerations and base class for tests
+2. **Run GenerateUnits.bat** to generate unit classes, unit enumerations and base class for tests
 3. **Reopen solution** to load all new files
 4. **Fix compile errors** by newly generated code in test base class
   * Override the missing abstract properties in the unit test classes you added units for
