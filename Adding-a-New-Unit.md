@@ -18,10 +18,10 @@ Units.NET uses PowerShell + JSON templates to simplify the process of adding new
 Requirements:
 * PowerShell 3.0
 
-Example pull request: [Add units of information](https://github.com/InitialForce/UnitsNet/pull/35)
+Example pull request: [Add units of information](https://github.com/anjdreas/UnitsNet/pull/35)
 
 1. **Add or modify JSON file for unit class**
-  * Place in [Src/Scripts/UnitDefinitions](https://github.com/InitialForce/UnitsNet/tree/develop/Src/Scripts/UnitDefinitions)
+  * Place in [Src/Scripts/UnitDefinitions](https://github.com/anjdreas/UnitsNet/tree/master/UnitsNet/Scripts/UnitDefinitions)
   * See how other units are defined as reference
 2. **Run GenerateUnits.ps1** to generate unit classes, unit enumerations and base class for tests
 3. **Reopen solution** to load all new files
@@ -39,6 +39,6 @@ To create a logarithmic unit, follow the same steps from the previous section ma
 
 Step 1. Add the `Logarithmic` JSON attribute to the JSON file, preferably after `BaseUnit`, and declare a value of `True`. `LogarithmicScalingFactor` is optional and assumed to be `1` if not defined.
 
-Step 4. Provide custom implementations for logarithmic addition and subtraction unit tests. See [LevelTests.cs](https://github.com/InitialForce/UnitsNet/blob/develop/Tests/CustomCode/LevelTests.cs) for an example.
+Step 4. Provide custom implementations for logarithmic addition and subtraction unit tests. See [LevelTests.cs](https://github.com/anjdreas/UnitsNet/blob/master/Tests/CustomCode/LevelTests.cs) for an example.
 
-Refer to [Level.json](https://github.com/InitialForce/UnitsNet/tree/develop/Src/Scripts/UnitDefinitions/Level.json) as an example implementation of logarithmic units.
+Refer to [Level.json](https://github.com/anjdreas/UnitsNet/tree/master/UnitsNet/Scripts/UnitDefinitions/Level.json) as an example implementation of logarithmic units.
