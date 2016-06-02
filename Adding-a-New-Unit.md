@@ -21,7 +21,7 @@ Requirements:
 Example pull request: [Add units of information](https://github.com/anjdreas/UnitsNet/pull/35)
 
 1. **Add or modify JSON file for unit class**
-  * Place in [Src/Scripts/UnitDefinitions](https://github.com/anjdreas/UnitsNet/tree/master/UnitsNet/Scripts/UnitDefinitions)
+  * Place in [UnitsNet/Scripts/UnitDefinitions](https://github.com/anjdreas/UnitsNet/tree/master/UnitsNet/Scripts/UnitDefinitions)
   * See how other units are defined as reference
 2. **Run GenerateUnits.ps1** to generate unit classes, unit enumerations and base class for tests
 3. **Reopen solution** to load all new files
