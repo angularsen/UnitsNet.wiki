@@ -25,8 +25,15 @@ Example pull request: [Add units of information](https://github.com/anjdreas/Uni
   * See how other units are defined as reference
 2. **Run GenerateUnits.bat** to generate unit classes, unit enumerations and base class for tests
 3. **Reopen solution** to load all new files
-4. **Fix compile errors** by newly generated code in test base class
-  * Override the missing abstract properties in the unit test classes you added units for
+4. **Fix generated test stubs** to resolve compile errors tests
+  * Override the missing abstract properties in the unit test class (ex: [LengthTests.cs](https://github.com/anjdreas/UnitsNet/blob/master/UnitsNet.Tests/CustomCode/LengthTests.cs#L35))
+  * Use a good source for choice of conversion factors, with at least **7+ [significant figures](https://en.wikipedia.org/wiki/Significant_figures)**
+  * Triple-check the number you write here, this is **the most important piece**.
+  * Example: `InchesInOneMeter` in [LengthTests.cs](https://github.com/anjdreas/UnitsNet/blob/master/UnitsNet.Tests/CustomCode/LengthTests.cs#L35)
+    * I find the conversion factor to be `39.37007874` from an online unit conversion calculator, it has 10 significant figures so that is plenty
+    * I add the code: `protected override double InchesInOneMeter => 39.37007874;`
+    * I Google to double-check: `Inches In OneMeter` and it tells me `1 Meter = 39.3701 Inches`
+    * I check again by intuition, is there really around 40 inches in a meter? Yes, sounds about right.
 5. **Run tests**
   * Make sure all the tests pass. You need NUnit, ReSharper or a similar tool to run. 
   * The only exceptions are localization tests for other languages. I consider these optional for now as they are actively maintained by members native to the languages.
