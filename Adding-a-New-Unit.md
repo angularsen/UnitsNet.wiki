@@ -32,7 +32,7 @@ Example pull request: [Add units of information](https://github.com/anjdreas/Uni
   * Example: `InchesInOneMeter` in [LengthTests.cs](https://github.com/anjdreas/UnitsNet/blob/master/UnitsNet.Tests/CustomCode/LengthTests.cs#L35)
     * I find the conversion factor to be `39.37007874` from an online unit conversion calculator, it has 10 significant figures so that is plenty
     * I add the code: `protected override double InchesInOneMeter => 39.37007874;`
-    * I Google to double-check: `Inches In OneMeter` and it tells me `1 Meter = 39.3701 Inches`
+    * I Google to double-check: `Inches In OneMeter` and it tells me `1 Meter = 39.3701 Inches` (Google typically has fewer significant figures)
     * I check again by intuition, is there really around 40 inches in a meter? Yes, sounds about right.
 5. **Run tests**
   * Make sure all the tests pass. You need NUnit, ReSharper or a similar tool to run. 
