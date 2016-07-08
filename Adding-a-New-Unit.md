@@ -23,6 +23,9 @@ Example pull request: [Add units of information](https://github.com/anjdreas/Uni
 1. **Add or modify JSON file for unit class**
   * Place in [UnitsNet/Scripts/UnitDefinitions](https://github.com/anjdreas/UnitsNet/tree/master/UnitsNet/Scripts/UnitDefinitions)
   * See how other units are defined as reference
+  * Conventions:
+    * Multiply for `FromBaseToUnit` and divide for `FromUnitToBase`, so that `Length.Centimeter` is defined as `"FromBaseToUnit": "x*100"` and `"FromUnitToBase": "x/100"` where base unit is `Meter`
+    * Prefer `1e3` and `1e-5` notation instead of `1000` and `0.00001`
 2. **Run GenerateUnits.bat** to generate unit classes, unit enumerations and base class for tests
 3. **Reopen solution** to load all new files
 4. **Fix generated test stubs** to resolve compile errors tests
