@@ -19,7 +19,7 @@ Serialization using Json.NET. This is currently considered experimental and the 
 
 Versioning
 ---
-We follow [semver versioning](http://semver.org/) and we strive to maintain backwards compatibility. A wishlist of breaking changes is maintained in #180.
+We follow [semver versioning](http://semver.org/) and we strive to maintain backwards compatibility. A wishlist of breaking changes is maintained in [#180](https://github.com/anjdreas/UnitsNet/issues/180).
 
 Each nuget has its own `.nuspec` and can do its own versioning. Generally the core nugets are versioned together, while the serialization nuget rolls its own.
 
