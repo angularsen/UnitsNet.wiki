@@ -25,7 +25,7 @@ Each nuget has its own `.nuspec` and can do its own versioning. Generally the co
 
 Creating a new release
 ---
-The `master` branch is our stable branch and should be more or less release ready at any given time. Our build server will automatically attempt to publish all the nugets on every `master` commit, and silently fails on versions that are already published. If any of the `.nuspec` files have a different version (should be a newer version), its nuget will be published with that version.
+The `master` branch is our stable branch and should be more or less release ready at any given time. Our [build server](http://teamcity.chump.work/guestLogin.html?guest=1) will automatically attempt to publish all the nugets on every `master` commit, and silently fails on versions that are already published. If any of the `.nuspec` files have a different version (should be a newer version), its nuget will be published with that version.
 
 ### Core
 Locally with the git command line:
