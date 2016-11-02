@@ -33,7 +33,7 @@ Locally with the git command line:
 1. Add a single commit that updates version of `UnitsNet.nuspec` and `UnitsNet.WindowsRuntimeComponent.nuspec`
 1. Title of commit: `"UnitsNet: 3.47.0"`
 1. Push to `origin/master` (this repo) or create pull request
-1. Add an [annotated tag](https://git-scm.com/book/en/v2/Git-Basics-Tagging#Annotated-Tags) with a bullet list of changes, preferably prefixed with the GitHub issue number for the relevant issue/PR. This will show up on the [Release page](https://github.com/anjdreas/UnitsNet/releases).
+1. Add an [annotated tag](https://git-scm.com/book/en/v2/Git-Basics-Tagging#Annotated-Tags) `"3.47.0"` with a bullet list of changes, preferably prefixed with the GitHub issue number for the relevant issue/PR. This will show up on the [Release page](https://github.com/anjdreas/UnitsNet/releases).
 1. Push tag to `origin/master` (this repo)
 
 Note: You can use [Build/bump-version-minor.bat](https://github.com/anjdreas/UnitsNet/blob/master/Build/bump-version-minor.bat) and [Build/bump-version-patch.bat](https://github.com/anjdreas/UnitsNet/blob/master/Build/bump-version-patch.bat) to automatically perform steps 1 and 2, but you need to manually edit the tag content as in step 2, either in git or at the [Release page](https://github.com/anjdreas/UnitsNet/releases).
@@ -49,6 +49,7 @@ Example commit: [UnitsNet: 3.46.1](https://github.com/anjdreas/UnitsNet/commit/e
 Same as for Core, except:
 * Update the `UnitsNet.Serialization.Json.nuspec` file
 * Title of commit: `"JsonNet: 1.0.0-alpha5"`
+* Title of tag: `"JsonNet/1.0.0-alpha5"`
 * Description in annotated tag should only include changes relevant to serialization
 
 Example commit: [JsonNet: 1.0.0-alpha5](https://github.com/anjdreas/UnitsNet/commit/115f33533b9ce045f81e5d3f3a5e80c2efb45885)
