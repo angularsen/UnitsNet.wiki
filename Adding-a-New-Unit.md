@@ -21,7 +21,7 @@ Requirements:
 Example pull request: [Add units of information](https://github.com/anjdreas/UnitsNet/pull/35)
 
 1. **Add or modify JSON file for unit class**
-  * Place in [UnitsNet/Scripts/UnitDefinitions](https://github.com/anjdreas/UnitsNet/blob/master/UnitsNet/UnitDefinitions/)
+  * Place in [UnitsNet/UnitDefinitions](https://github.com/anjdreas/UnitsNet/blob/master/UnitsNet/UnitDefinitions/)
   * See how other units are defined as reference
   * Conventions:
     * Multiply for `FromBaseToUnit` and divide for `FromUnitToBase`, so that `Length.Centimeter` is defined as `"FromBaseToUnit": "x*100"` and `"FromUnitToBase": "x/100"` where base unit is `Meter`
