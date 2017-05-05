@@ -2,7 +2,7 @@ So you want to add a unit or unit class that is not yet included in Units.NET?
 Great! Let me show you how.
 
 ## Code Style
-* Use the [ReSharper plugin](http://www.jetbrains.com/resharper/‎) to format the code. The settings are checked into the repository and will be loaded automatically.
+* If you have the [ReSharper plugin](https://www.jetbrains.com/resharper) installed, there are code formatting settings checked into the repository that will take effect automatically.
 * If you don't use ReSharper, at least follow the same conventions as in the existing code.
 
 ## GitHub Basics
