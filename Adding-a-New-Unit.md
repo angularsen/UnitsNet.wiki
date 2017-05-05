@@ -8,7 +8,7 @@ Great! Let me show you how.
 ## GitHub Basics
 I assume you already know the basics of GitHub. If not, take a look here:
 * [Forking](https://help.github.com/articles/fork-a-repo)
-* [Sending a pull request](https://help.github.com/articles/using-pull-requests)
+* [Sending a pull request](https://help.github.com/articles/about-pull-requests/)
 
 If you still have any questions, please don't hesitate to contact me.
 
@@ -53,4 +53,4 @@ Step 1. Add property `"Logarithmic": "True"` to the JSON file, just after `BaseU
 
 Step 4. Provide custom implementations for logarithmic addition and subtraction unit tests. See [LevelTests.cs](https://github.com/anjdreas/UnitsNet/blob/master/UnitsNet.Tests/CustomCode/LevelTests.cs) for an example.
 
-Refer to [Level.json](https://github.com/anjdreas/UnitsNet/tree/master/UnitsNet/Scripts/UnitDefinitions/Level.json) as an example implementation of logarithmic units.
+Refer to [Level.json](https://github.com/anjdreas/UnitsNet/blob/master/UnitsNet/UnitDefinitions/Level.json) as an example implementation of logarithmic units.
