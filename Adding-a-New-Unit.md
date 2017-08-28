@@ -26,11 +26,12 @@ Example pull request: [Add units of information](https://github.com/anjdreas/Uni
   * Conventions:
     * Multiply for `FromBaseToUnit` and divide for `FromUnitToBase`, so that `Length.Centimeter` is defined as `"FromBaseToUnit": "x*100"` and `"FromUnitToBase": "x/100"` where base unit is `Meter`
     * Prefer `1e3` and `1e-5` notation instead of `1000` and `0.00001`
+    * Prefer a simple constant `x*6.048e5` over `x*24*7*60*60` (1 week in seconds)
 2. **Run GenerateUnits.bat** to generate unit classes, unit enumerations and base class for tests
 3. **Reopen solution** to load all new files
 4. **Fix generated test stubs** to resolve compile errors tests
   * Override the missing abstract properties in the unit test class (ex: [LengthTests.cs](https://github.com/anjdreas/UnitsNet/blob/master/UnitsNet.Tests/CustomCode/LengthTests.cs#L35))
-  * Use a good source for choice of conversion factors, with preferably **7+ [significant figures](https://en.wikipedia.org/wiki/Significant_figures)** where possible.
+  * Use a good source for choice of conversion factors, with preferably **at least 7** [significant figures](https://en.wikipedia.org/wiki/Significant_figures) where possible.
   * Triple-check the number you write here, this is **the most important piece**.
   * Example: `InchesInOneMeter` in [LengthTests.cs](https://github.com/anjdreas/UnitsNet/blob/master/UnitsNet.Tests/CustomCode/LengthTests.cs#L35)
     * I find the conversion factor to be `39.37007874` from an online unit conversion calculator, it has 10 significant figures so that is plenty
