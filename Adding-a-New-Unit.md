@@ -33,6 +33,7 @@ Example pull request: [Add units of information](https://github.com/anjdreas/Uni
 4. **Fix generated test stubs** to resolve compile errors tests
   * Override the missing abstract properties in the unit test class (ex: [LengthTests.cs](https://github.com/anjdreas/UnitsNet/blob/master/UnitsNet.Tests/CustomCode/LengthTests.cs#L35))
   * Use a good source for choice of conversion factors, with preferably **at least 7** [significant figures](https://en.wikipedia.org/wiki/Significant_figures) where possible.
+  * Use constants, not calculations, preferably from a reliable source that is easy to verify later
   * Triple-check the number you write here, this is **the most important piece**.
   * Example: `InchesInOneMeter` in [LengthTests.cs](https://github.com/anjdreas/UnitsNet/blob/master/UnitsNet.Tests/CustomCode/LengthTests.cs#L35)
     * I find the conversion factor to be `39.37007874` from an online unit conversion calculator, it has 10 significant figures so that is plenty
