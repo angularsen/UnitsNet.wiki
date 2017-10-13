@@ -40,8 +40,7 @@ Example pull request: [Add units of information](https://github.com/anjdreas/Uni
     * I Google to double-check: `Inches In OneMeter` and it tells me `1 Meter = 39.3701 Inches` (Google typically has fewer significant figures)
     * I check again by intuition, is there really around 40 inches in a meter? Yes, sounds about right.
 5. **Run tests**
-  * Make sure all the tests pass. You need NUnit, ReSharper or a similar tool to run. 
-  * The only exceptions are localization tests for other languages. I consider these optional for now as they are actively maintained by members native to the languages.
+  * Make sure all the tests pass. Either run [build.bat](https://github.com/angularsen/UnitsNet/blob/master/build.bat) or run the tests from within Visual Studio with ReSharper or the built-in test runner.
 6. **Send pull request**
 
 ## Logarithmic Units ##
