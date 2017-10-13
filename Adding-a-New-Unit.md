@@ -26,7 +26,8 @@ Example pull request: [Add units of information](https://github.com/anjdreas/Uni
   * Conventions:
     * Multiply for `FromBaseToUnit` and divide for `FromUnitToBase`, so that `Length.Centimeter` is defined as `"FromBaseToUnit": "x*100"` and `"FromUnitToBase": "x/100"` where base unit is `Meter`
     * Prefer `1e3` and `1e-5` notation instead of `1000` and `0.00001`
-    * Prefer a simple constant `x*6.048e5` over `x*24*7*60*60` (1 week in seconds)
+    * Prefer a constant if the conversion factor is finite and well known (`Inch FromUnitToBase: x*2.54e-2`)
+    * Prefer a calculation if the conversion factor is infinite (`PrinterPoint FromUnitToBase: (x/72.27)*2.54e-2`)
 2. **Run GenerateUnits.bat** to generate unit classes, unit enumerations and base class for tests
 3. **Reopen solution** to load all new files
 4. **Fix generated test stubs** to resolve compile errors tests
