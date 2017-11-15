@@ -1,15 +1,15 @@
 # Using Appveyor CI build server (recommended)
 * Checkout latest `master` branch changes
 * Run bat file to bump version of `UnitsNet`, `UnitsNet.Signed` and `UnitsNet.WindowsRuntime` nugets
-  * [/Build/bump-version-UnitsNet-major.bat](https://github.com/anjdreas/UnitsNet/blob/master/Build/bump-version-UnitsNet-major.bat) **for breaking changes**
-  * [/Build/bump-version-UnitsNet-minor.bat](https://github.com/anjdreas/UnitsNet/blob/master/Build/bump-version-UnitsNet-minor.bat) **for new things**
-  * [/Build/bump-version-UnitsNet-patch.bat](https://github.com/anjdreas/UnitsNet/blob/master/Build/bump-version-UnitsNet-patch.bat) **for bug fixes**
+  * [/Build/bump-version-UnitsNet-major.bat](https://github.com/angularsen/UnitsNet/blob/master/Build/bump-version-UnitsNet-major.bat) **for breaking changes**
+  * [/Build/bump-version-UnitsNet-minor.bat](https://github.com/angularsen/UnitsNet/blob/master/Build/bump-version-UnitsNet-minor.bat) **for new things**
+  * [/Build/bump-version-UnitsNet-patch.bat](https://github.com/angularsen/UnitsNet/blob/master/Build/bump-version-UnitsNet-patch.bat) **for bug fixes**
 * Run bat file to bump version of `UnitsNet.Serialization.Json` and `UnitsNet.Serialization.Json.Signed` nugets
-  * [/Build/bump-version-UnitsNet.Serialization.JsonNet-major.bat](https://github.com/anjdreas/UnitsNet/blob/master/Build/bump-version-UnitsNet.Serialization.JsonNet-major.bat) **for breaking changes**
-  * [/Build/bump-version-UnitsNet-minor.bat](https://github.com/anjdreas/UnitsNet/blob/master/Build/bump-version-UnitsNet.Serialization.JsonNet-minor.bat) **for new things**
-  * [/Build/bump-version-UnitsNet.Serialization.JsonNet-patch.bat](https://github.com/anjdreas/UnitsNet/blob/master/Build/bump-version-UnitsNet.Serialization.JsonNet-patch.bat) **for bug fixes**
+  * [/Build/bump-version-UnitsNet.Serialization.JsonNet-major.bat](https://github.com/angularsen/UnitsNet/blob/master/Build/bump-version-UnitsNet.Serialization.JsonNet-major.bat) **for breaking changes**
+  * [/Build/bump-version-UnitsNet-minor.bat](https://github.com/angularsen/UnitsNet/blob/master/Build/bump-version-UnitsNet.Serialization.JsonNet-minor.bat) **for new things**
+  * [/Build/bump-version-UnitsNet.Serialization.JsonNet-patch.bat](https://github.com/angularsen/UnitsNet/blob/master/Build/bump-version-UnitsNet.Serialization.JsonNet-patch.bat) **for bug fixes**
 * Push changes to master
-* Optionally, view build progress and details at https://ci.appveyor.com/project/anjdreas/unitsnet
+* Optionally, view build progress and details at https://ci.appveyor.com/project/angularsen/unitsnet
 Example in git for Windows bash
 ```
 git checkout master
