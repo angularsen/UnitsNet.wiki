@@ -1,4 +1,4 @@
-So you want to add a unit or unit class that is not yet included in Units.NET? 
+So you want to add a unit or a new quantity that is not yet included in Units.NET? 
 Great! Let me show you how.
 
 ## Code Style
