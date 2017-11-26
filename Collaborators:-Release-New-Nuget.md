@@ -12,8 +12,8 @@
 * Optionally, view build progress and details at https://ci.appveyor.com/project/angularsen/unitsnet
 Example in git for Windows bash
 ```
-git checkout master
-git pull --rebase
-./Build/bump-version-UnitsNet-minor.bat
-git push
+git checkout master                          # Checkout master
+git pull --rebase                            # Pull latest origin/master, rebase any local commits on top
+./Build/bump-version-UnitsNet-minor.bat      # Increase the version and create an annotated git tag
+git push --follow-tags                       # Push code and tag
 ```
