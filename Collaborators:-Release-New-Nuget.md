@@ -8,8 +8,11 @@
   * [/Build/bump-version-UnitsNet.Serialization.JsonNet-major.bat](https://github.com/angularsen/UnitsNet/blob/master/Build/bump-version-UnitsNet.Serialization.JsonNet-major.bat) **for breaking changes**
   * [/Build/bump-version-UnitsNet-minor.bat](https://github.com/angularsen/UnitsNet/blob/master/Build/bump-version-UnitsNet.Serialization.JsonNet-minor.bat) **for new things**
   * [/Build/bump-version-UnitsNet.Serialization.JsonNet-patch.bat](https://github.com/angularsen/UnitsNet/blob/master/Build/bump-version-UnitsNet.Serialization.JsonNet-patch.bat) **for bug fixes**
-* Push changes to master
+* Push changes and tag(s) to master
+* [Create release by editing tag](/angularsen/UnitsNet/releases) in GitHub, add changelog with all commit messages since previous tag
 * Optionally, view build progress and details at https://ci.appveyor.com/project/angularsen/unitsnet
+
+
 Example in git for Windows bash
 ```
 git checkout master                          # Checkout master
