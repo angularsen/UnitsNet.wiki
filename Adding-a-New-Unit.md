@@ -28,7 +28,7 @@ Example pull request: [Add units of information](https://github.com/anjdreas/Uni
     * Prefer `1e3` and `1e-5` notation instead of `1000` and `0.00001`
     * Prefer a constant if the conversion factor is finite and well known (`Inch FromUnitToBase: x*2.54e-2`)
     * Prefer a calculation if the conversion factor is infinite (`PrinterPoint FromUnitToBase: (x/72.27)*2.54e-2`)
-2. **Run GenerateUnits.bat** to generate unit classes, unit enumerations and base class for tests
+2. **Run [generate-code.bat](https://github.com/angularsen/UnitsNet/blob/master/generate-code.bat)** to generate unit classes, unit enumerations and base class for tests
 3. **Reopen solution** to load all new files
 4. **Fix generated test stubs** to resolve compile errors tests
   * Override the missing abstract properties in the unit test class (ex: [LengthTests.cs](https://github.com/anjdreas/UnitsNet/blob/master/UnitsNet.Tests/CustomCode/LengthTests.cs#L35))
