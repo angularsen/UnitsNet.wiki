@@ -1,6 +1,9 @@
-# Using Appveyor CI build server
+Collaborators are able to release new nugets by pushing new versions of project files directly to the `master` branch, although the same could be achieved by pull requests from anyone. Usually we release a new version of nugets for every merged pull request, or for a batch of PRs if several were merged in.
 
 This section assumes you want to push a new set of nugets for the code that currently exists in `master` branch of `angularsen/UnitsNet` repo. You only need to bump the JSON serialization version if that code was touched or if a breaking change was introduced in the `UnitsNet` nuget.
+
+# Using Appveyor CI build server
+The build server builds every push to every branch and pull request, and attempts to push new nugets every time. It will only succeed to push new nugets if the version changed as nuget.org will reject attemps to publish the same version twice.
 
 #### Prerequisites
 
@@ -9,7 +12,7 @@ Set up your local `master` branch to use `angularsen/UnitsNet` repo as upstream,
 #### Steps
 
 * Checkout `master` and pull in latest changes: `git pull --rebase`
-* Bump version of `UnitsNet`, `UnitsNet.Signed` and `UnitsNet.WindowsRuntime` nugets
+* Bump version of `UnitsNet`, `UnitsNet.Signed` and `UnitsNet.WindowsRuntime` nugets (creates commit and tag)
   * [/Build/bump-version-UnitsNet-major.bat](https://github.com/angularsen/UnitsNet/blob/master/Build/bump-version-UnitsNet-major.bat) **for breaking changes**
   * [/Build/bump-version-UnitsNet-minor.bat](https://github.com/angularsen/UnitsNet/blob/master/Build/bump-version-UnitsNet-minor.bat) **for new things**
   * [/Build/bump-version-UnitsNet-patch.bat](https://github.com/angularsen/UnitsNet/blob/master/Build/bump-version-UnitsNet-patch.bat) **for bug fixes**
@@ -26,16 +29,6 @@ git pull --rebase                            # Pull latest origin/master, rebase
 ./Build/bump-version-UnitsNet-minor.bat      # Increase the version and create an annotated git tag
 git push --follow-tags                       # Push code and tag
 ```
-## Alternative: Manually push nugets
-This should normally never be necessary, but if for any reason you need to deploy new nugets outside AppVeyor build server then you can do it like this.
-
-The general flow is documented at nuget.org: https://docs.microsoft.com/en-us/nuget/create-packages/publish-a-package
-
-* Obtain nuget API key with access to push `UnitsNet` and related nuget packages
-* Set nuget API key on your PC: `nuget setApiKey Your-API-Key`
-* Run `build.bat` to build everything
-* Run `/Build/push-nugets.bat` to push nugets
-* Alternatively run `dotnet nuget push <nuget path>` for nugets in `/Artifacts/NuGet` folder
 
 # Initial setup
 The goal of this guide is to have a consistent setup of git remotes:
@@ -67,7 +60,7 @@ git remote add my git@github.com:myuser/UnitsNet.git
 git remote add my https://github.com/myuser/UnitsNet.git
 ```
 
-# Use your fork for pull requests and experimental branches
+## Use your fork for pull requests and experimental branches
 
 Use your fork when creating and pushing new branches. This is to avoid a clutter of work-in-progress branches before they are ready for review.
 
@@ -77,3 +70,14 @@ git checkout -b new-branch origin/master  # new branch, based on remote master
 git push my new-branch                    # push branch to your fork
 # Create PR from your fork's github web page
 ```
+
+## Alternative: Manually push nugets
+This should normally never be necessary, but if for any reason you need to deploy new nugets outside AppVeyor build server then you can do it like this.
+
+The general flow is documented at nuget.org: https://docs.microsoft.com/en-us/nuget/create-packages/publish-a-package
+
+* Obtain nuget API key with access to push `UnitsNet` and related nuget packages
+* Set nuget API key on your PC: `nuget setApiKey Your-API-Key`
+* Run `build.bat` to build everything
+* Run `/Build/push-nugets.bat` to push nugets
+* Alternatively run `dotnet nuget push <nuget path>` for nugets in `/Artifacts/NuGet` folder
