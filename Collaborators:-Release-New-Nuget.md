@@ -3,7 +3,7 @@ Collaborators are able to release new nugets by pushing new versions of project 
 This section assumes you want to push a new set of nugets for the code that currently exists in `master` branch of `angularsen/UnitsNet` repo. You only need to bump the JSON serialization version if that code was touched or if a breaking change was introduced in the `UnitsNet` nuget.
 
 # Using Appveyor CI build server
-The build server builds every push to every branch and pull request, and attempts to push new nugets every time. It will only succeed to push new nugets if the version changed as nuget.org will reject attemps to publish the same version twice.
+The build server will build and attempt to push nugets for every git push to the `master` branch. It will only succeed to push new nugets if the version changed since nuget.org does not accept publishing the same version twice.
 
 #### Prerequisites
 
