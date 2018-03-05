@@ -1,6 +1,21 @@
 So you want to add a unit or a new quantity that is not yet included in Units.NET? 
 Great! Let me show you how.
 
+## Requirements
+In order to build and run tests locally you need to have some tools installed.
+
+### Generate code
+This is required for running `generate-code.bat`.
+
+* PowerShell 3.0
+
+### Build and run tests
+This is required for building and running tests, either with Visual Studio of from commandline with `dotnet` tooling.
+
+* Visual Studio 2017 (the Community edition is free)
+* [`.NET Core SDK 1.1.7`](https://www.microsoft.com/net/download/dotnet-core/sdk-1.1.7) (`netstandard` targets, we should probably move to `2.x` SDK soon)
+* Optional: [`Windows 10 SDK 10.0.16299.0`](https://developer.microsoft.com/nb-no/windows/downloads/windows-10-sdk) for `UWP C#, VB, JS` and for `C++` (`WindowsRuntimeComponent` target, you can add this component with Visual Studio Installer)
+
 ## Code Style
 * If you have the [ReSharper plugin](https://www.jetbrains.com/resharper) installed, there are code formatting settings checked into the repository that will take effect automatically.
 * If you don't use ReSharper, at least follow the same conventions as in the existing code.
@@ -14,12 +29,6 @@ If you still have any questions, please don't hesitate to contact me.
 
 ## Quick Summary of Steps
 Units.NET uses PowerShell + JSON templates to simplify the process of adding new units and unit classes.
-
-Requirements:
-* PowerShell 3.0
-* Visual Studio 2017 (the Community edition is free), with these components:
-  * .NET Core SDK 1.1 or greater (`netstandard` targets)
-  * Optional: Windows 10 SDK 10.0.16299.0 for UWP C#, VB, JS and for C++ (`WindowsRuntimeComponent` target)
 
 Example pull request: [Add units of information](https://github.com/anjdreas/UnitsNet/pull/35)
 
