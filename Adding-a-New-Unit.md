@@ -17,6 +17,9 @@ Units.NET uses PowerShell + JSON templates to simplify the process of adding new
 
 Requirements:
 * PowerShell 3.0
+* Visual Studio 2017 (the Community edition is free), with these components:
+  * .NET Core SDK 1.1 or greater (`netstandard` targets)
+  * Optional: Windows 10 SDK 10.0.16299.0 for UWP C#, VB, JS and for C++ (`WindowsRuntimeComponent` target)
 
 Example pull request: [Add units of information](https://github.com/anjdreas/UnitsNet/pull/35)
 
