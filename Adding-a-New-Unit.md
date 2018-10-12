@@ -33,7 +33,7 @@ Units.NET uses PowerShell + JSON templates to simplify the process of adding new
 Example pull request: [Add units of information](https://github.com/anjdreas/UnitsNet/pull/35)
 
 ### 1. Add or modify JSON file for unit class
-  * Place in [UnitsNet/UnitDefinitions](https://github.com/anjdreas/UnitsNet/blob/master/UnitsNet/UnitDefinitions/)
+  * Place in [Common/UnitDefinitions](https://github.com/angularsen/UnitsNet/tree/master/Common/UnitDefinitions)
   * See how other units are defined as reference
   * Conventions:
     * Multiply for `FromBaseToUnit` and divide for `FromUnitToBase`, so that `Length.Centimeter` is defined as `"FromBaseToUnit": "x*100"` and `"FromUnitToBase": "x/100"` where base unit is `Meter`
@@ -77,4 +77,4 @@ Step 1. Add property `"Logarithmic": "True"` to the JSON file, just after `BaseU
 
 Step 4. Provide custom implementations for logarithmic addition and subtraction unit tests. See [LevelTests.cs](https://github.com/anjdreas/UnitsNet/blob/master/UnitsNet.Tests/CustomCode/LevelTests.cs) for an example.
 
-Refer to [Level.json](https://github.com/anjdreas/UnitsNet/blob/master/UnitsNet/UnitDefinitions/Level.json) as an example implementation of logarithmic units.
+Refer to [Level.json](https://github.com/angularsen/UnitsNet/tree/master/Common/UnitDefinitions/Level.json) as an example implementation of logarithmic units.
