@@ -40,7 +40,7 @@ Example pull request: [Add units of information](https://github.com/anjdreas/Uni
     * Prefer `1e3` and `1e-5` notation instead of `1000` and `0.00001`
     * Prefer a constant if the conversion factor is finite and well known (`Inch FromUnitToBase: x*2.54e-2`)
     * Prefer a calculation if the conversion factor is infinite (`PrinterPoint FromUnitToBase: (x/72.27)*2.54e-2`)
-    * For irrational (infinite) conversion factors, use 7 [significant figures](https://en.wikipedia.org/wiki/Significant_figures)
+    * For irrational (infinite) conversion factors, use 12 [significant figures](https://en.wikipedia.org/wiki/Significant_figures) or as many as you can if less
 
 ### 2. Run [generate-code.bat](https://github.com/angularsen/UnitsNet/blob/master/generate-code.bat)
 to generate unit classes, unit enumerations and base class for tests.
