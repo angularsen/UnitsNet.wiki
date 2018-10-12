@@ -32,7 +32,7 @@ Units.NET uses PowerShell + JSON templates to simplify the process of adding new
 
 Example pull request: [Add units of information](https://github.com/anjdreas/UnitsNet/pull/35)
 
-1. **Add or modify JSON file for unit class**
+### 1. Add or modify JSON file for unit class
   * Place in [UnitsNet/UnitDefinitions](https://github.com/anjdreas/UnitsNet/blob/master/UnitsNet/UnitDefinitions/)
   * See how other units are defined as reference
   * Conventions:
@@ -40,9 +40,15 @@ Example pull request: [Add units of information](https://github.com/anjdreas/Uni
     * Prefer `1e3` and `1e-5` notation instead of `1000` and `0.00001`
     * Prefer a constant if the conversion factor is finite and well known (`Inch FromUnitToBase: x*2.54e-2`)
     * Prefer a calculation if the conversion factor is infinite (`PrinterPoint FromUnitToBase: (x/72.27)*2.54e-2`)
-2. **Run [generate-code.bat](https://github.com/angularsen/UnitsNet/blob/master/generate-code.bat)** to generate unit classes, unit enumerations and base class for tests
-3. **Reopen solution** to load all new files
-4. **Fix generated test stubs** to resolve compile errors tests
+    * For irrational (infinite) conversion factors, use 7 [significant figures](https://en.wikipedia.org/wiki/Significant_figures)
+
+### 2. Run [generate-code.bat](https://github.com/angularsen/UnitsNet/blob/master/generate-code.bat)
+to generate unit classes, unit enumerations and base class for tests.
+
+### 3. Reopen solution to load all new files
+This step _might_ no longer be necessary, I think Visual Studio 2017 and the new .csproj format automatically loads new files automatically.
+
+### 4. Fix generated test stubs to resolve compile errors tests
   * Override the missing abstract properties in the unit test class (ex: [LengthTests.cs](https://github.com/anjdreas/UnitsNet/blob/master/UnitsNet.Tests/CustomCode/LengthTests.cs#L35))
   * Specify value as a constant, not a calculation, with preferably **at least 7** [significant figures](https://en.wikipedia.org/wiki/Significant_figures) where possible.
   * Triple-check the number you write here, this is **the most important piece** as it verifies your conversion function in the .JSON file
@@ -51,9 +57,14 @@ Example pull request: [Add units of information](https://github.com/anjdreas/Uni
     * I add the code: `protected override double InchesInOneMeter => 39.37007874;`
     * I Google to double-check: `Inches In OneMeter` and it tells me `1 Meter = 39.3701 Inches` (Google typically has fewer significant figures)
     * I check again by intuition, is there really around 40 inches in a meter? Yes, sounds about right.
-5. **Run tests**
-  * Make sure all the tests pass. Either run [build.bat](https://github.com/angularsen/UnitsNet/blob/master/build.bat) or run the tests from within Visual Studio with ReSharper or the built-in test runner.
-6. **Send pull request**
+
+### 5. Run tests
+Make sure all the tests pass. 
+Either run [build.bat](https://github.com/angularsen/UnitsNet/blob/master/build.bat) or run the tests from within Visual Studio with ReSharper or the built-in test runner.
+
+### 6. Create pull request
+Follow GitHub's documentation on how to create pull requests.
+https://help.github.com/articles/creating-a-pull-request/
 
 ## Logarithmic Units ##
 Units.NET supports logarithmic units by adding `Logarithmic` and `LogarithmicScalingFactor` (optional) properties. 
