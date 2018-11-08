@@ -1,4 +1,6 @@
-Here are the most common usecases we expect consumers may have to deal with when upgrading.
+The 4.0 release addresses a long wishlist of breaking changes accumulated over the years. The main theme was about binary size so we removed a lot of code we considered unnecessary syntactic sugar, such as number extension methods and nullable factory methods. We also heavily restructured some core types such as splitting up the `UnitSystem` God-class and addressed behavior we considered incorrect or not optimal.
+
+This document lists the most common upgrade paths we expect you to come across when upgrading.
 
 ### UnitSystem removed
 `UnitSystem` was first split up and removed into more specific classes. Later an entirely new `UnitSystem` was added to represent a choice of base unit dimensions.
