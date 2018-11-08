@@ -1,11 +1,48 @@
 Breaking changes and old history is described below. For latest changes, see the [Releases](https://github.com/anjdreas/UnitsNet/releases) page.
 
-##3.x: Clean up naming of units. Add information unit.
+### 4.0 - Reduce binary size
+Date: Scheduled for December 17, 2018
 
-New:
+In two years UnitsNet has grown from 280 kB to 1.4 MB and a lot of it is due to unnecessary syntactic sugar with many method overloads for various number types and nullable types - for every of our 800+ units! It simply adds up to a big total. This release addresses binary size as well as a long wishlist #180 of breaking changes accumulated over the years.
+
+#### Added
+- Adding equality methods/operators back (#558)
+
+#### Removed
+- Replace netstandard1.0 target with netstandard2.0, to avoid the extra dependencies (#477)
+- Remove code marked as `[Obsolete]`, such as `VolumeUnit.Teaspoon`  (#490)
+- Remove nullable `From` factory methods (#483)
+- Remove extension methods on _nullable_ number types (#483)
+- Remove all number extension methods (#497)
+- Remove `==` `!=` and `Equals(object)` and `Equals<T>(T)` without error margin param (#489)
+- Remove `Length2d`, replaced by `Area` (#501)
+- Remove static methods on `UnitSystem`, should use `UnitSystem.Default` instead (#496)
+- Remove unit parameter from `ToString()` methods (#546)
+
+#### Changed
+- Throw exception on NaN values in static constructor methods, like `FromMeters()` (#502, see https://github.com/angularsen/UnitsNet/issues/176#issuecomment-240434320)
+- Throw if unit was not specified when constructing quantities, (#499 - https://github.com/angularsen/UnitsNet/pull/389#issuecomment-362811310)
+- Stricter parsing (#343 and https://github.com/angularsen/UnitsNet/issues/180#issuecomment-357100824)
+- Remove unit parameter from `ToString()` methods (#546)
+- Change Temperature arithmetic back to use base unit Kelvin (#550, see #518)
+
+#### Renamed
+- Correct SingularName for some Flow unit definitions (#494, see #360)
+- Split/rename UnitSystem into UnitParser, GlobalConfiguration, UnitAbbreviationsCache
+
+#### Fixed
+- Search for any TODO comments in the code to address, remove comment and either fix or create issue (5d24432a)
+- Update README with v4 changes #498
+- Do not try/catch in UnitConverter.Try-methods (#506)
+- Do not try/catch in `Length.TryParse()` and for other quantities (#507)
+
+### 3.0 - Clean up naming of units
+Date: 2014-07-23
+
+#### New
 * Add information units for bit, byte, kilobit, kilobyte, kibibit, kibibyte and so on up to exabyte
 
-**Breaking changes:**
+#### Breaking changes
 * Delete OtherUnit.Piece
 * Move OtherUnit.Table/Teaspoon to Volume
 * Rename Month30Days Year365Days units to Month and Year
@@ -13,11 +50,11 @@ New:
 * Fix plural naming of Ratio.PartsPer-units
 * Custom units added manually via UnitSystem.MapUnitToAbbreviation()
 
-Fixes:
+#### Fixes
 * Fall back to US English culture when parsing/getting abbreviations
 * Fall back to custom string if no abbreviation defined for unit
 
-Behind the scenes:
+#### Behind the scenes
 * Replace T4 templates with PowerShell + JSON templates
 * Support custom tolerance per unit in tests
 * Support decimal and long base unit types (decimal used in Information unit)
@@ -25,8 +62,10 @@ Behind the scenes:
 * Fix misc R# warnings
 * Match R# cleanup profile in generated code
 
-##2.x: Add support for custom units. Add ratio unit.
-**Breaking changes**: 
+### 2.0 - Add support for custom units. Add ratio unit.
+Date: 2014-02-09
+
+#### Breaking changes
 * Merge UnitValue and UnitConverter into unit classes.
 
 v1.13: Add mass unit (pound) (thanks @strvmarv).
