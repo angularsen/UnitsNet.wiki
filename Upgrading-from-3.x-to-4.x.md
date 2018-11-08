@@ -2,7 +2,7 @@ The 4.0 release addresses a long wishlist of breaking changes accumulated over t
 
 This document lists the most common upgrade paths we expect you to come across when upgrading.
 
-**BETA PERIOD NOTICE!
+**BETA PERIOD NOTICE UNTIL DEC 17!
 If you think some of the changes or upgrade paths don't make sense or you wish something was different, please comment in the [4.0 pull request](https://github.com/angularsen/UnitsNet/pull/487).**
 
 ### UnitSystem removed
