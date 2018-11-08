@@ -1,6 +1,8 @@
-These are the usecases we expect most consumers to have to deal with when upgrading.
+Here are the most common usecases we expect consumers may have to deal with when upgrading.
 
-### UnitSystem changes
+### UnitSystem removed
+`UnitSystem` was first split up and removed into more specific classes. Later an entirely new `UnitSystem` was added to represent a choice of base unit dimensions.
+
 #### UnitSystem abbreviations => UnitAbbreviationsCache
 For looking up or mapping custom unit abbreviations for unit enum types only known at runtime, use `UnitAbbreviationsCache` instead of `UnitSystem`:
 ```c#
