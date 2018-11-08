@@ -1,23 +1,68 @@
 Breaking changes and old history is described below. For latest changes, see the [Releases](https://github.com/anjdreas/UnitsNet/releases) page.
 
-### 4.0 - Reduce binary size
+### 4.0 - Reduce binary size and a address a long wishlist of breaking changes
 Date: Scheduled for December 17, 2018
 
 In two years UnitsNet has grown from 280 kB to 1.4 MB. A lot of it is due to unnecessary syntactic sugar for various number types and nullable types - for every of our 800+ units! It simply adds up to a big total. 
 
 This release brings the binary size back down to 585 kB and addresses a long wishlist #180 of breaking changes accumulated over the years.
 
+#### Upgrading from 3.x
+These are the usecases we expect most consumers to have to deal with when upgrading.
+
+##### Number extension methods removed
+Either create your own or use From factory methods.
+```c#
+Length m = 1.Meters(); // No longer possible
+Length m = Length.FromMeters(1); // Use this instead
+```
+
+#### UnitSystem abbreviations => UnitAbbreviationsCache
+For looking up or mapping custom unit abbreviations, instead of `UnitSystem` use `UnitAbbreviationsCache`.
+```c#
+var abbreviations = UnitAbbreviationsCache.Default;
+abbreviations.GetAllUnitAbbreviationsForQuantity(typeof(LengthUnit)); // ["cm", "dm",...]
+abbreviations.GetUnitAbbreviations(typeof(LengthUnit), 6); // ["ft", "'", "`"]
+abbreviations.GetDefaultAbbreviation(typeof(LengthUnit), 1); // "cm"
+abbreviations.MapUnitToAbbreviation(typeof(LengthUnit), 1, new CultureInfo("en-US"), "foo"); // add custom abbreviation for centimeter
+```
+
+#### UnitSystem parsing => UnitParser
+All parsing of unit abbreviations are now done by `UnitParser`:
+```c#
+var parser = UnitParser.Default;
+parser.Parse("cm", typeof(LengthUnit)); // 1
+parser.TryParse("cm", typeof(LengthUnit), out object val); // returns true, val = 1
+```
+
+#### UnitSystem.DefaultCulture => GlobalConfiguration.DefaultCulture
+To change the default culture used by `ToString()` in quantities:
+```c#
+GlobalConfiguration.DefaultCulture = new CultureInfo("en-US"); // instead of UnitSystem.DefaultCulture
+```
+
+#### Nullable From-methods removed
+
+```c#
+int? val = null;
+
+// Instead of this
+Length? l = Length.FromMeters(val);
+
+// Do this, or create your own convenience factory method
+Length? l = val == null ? (Length?)null : Length.FromMeters(val.Value);
+```
+
+
 #### Added
-- Adding equality methods/operators back (#558)
+- UnitSystem with a different meaning, now defines the base units for a unit system (#524)
 
 #### Removed
 - Replace netstandard1.0 target with netstandard2.0, to avoid the extra dependencies (#477)
 - Remove code marked as `[Obsolete]`, such as `VolumeUnit.Teaspoon`  (#490)
 - Remove nullable `From` factory methods (#483)
-- Remove extension methods on _nullable_ number types (#483)
-- Remove all number extension methods (#497)
-- Remove `==` `!=` and `Equals(object)` and `Equals<T>(T)` without error margin param (#489)
-- Remove `Length2d`, replaced by `Area` (#501)
+- Remove all number extension methods (#497, #483)
+- Remove `Length2d`, replaced by `Area` or provide your own (#501)
 - Remove static methods on `UnitSystem`, should use `UnitSystem.Default` instead (#496)
 - Remove unit parameter from `ToString()` methods (#546)
 
@@ -30,7 +75,7 @@ This release brings the binary size back down to 585 kB and addresses a long wis
 
 #### Renamed
 - Correct SingularName for some Flow unit definitions (#494, see #360)
-- Split/rename UnitSystem into UnitParser, GlobalConfiguration, UnitAbbreviationsCache
+- Split UnitSystem into UnitParser, GlobalConfiguration, UnitAbbreviationsCache (#511)
 
 #### Fixed
 - Search for any TODO comments in the code to address, remove comment and either fix or create issue (5d24432a)
