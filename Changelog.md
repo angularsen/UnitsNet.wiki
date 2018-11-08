@@ -7,9 +7,7 @@ In two years UnitsNet has grown from 280 kB to 1.4 MB. A lot of it is due to unn
 
 This release brings the binary size back down to 585 kB and addresses a long wishlist #180 of breaking changes accumulated over the years.
 
-#### Upgrading from 3.x
-See [upgrade guide]().
-
+See [Upgrading from 3.x to 4.x](https://github.com/angularsen/UnitsNet/wiki/Upgrading-from-3.x-to-4.x).
 
 #### Added
 - UnitSystem with a different meaning, now defines the base units for a unit system (#524)
