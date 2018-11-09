@@ -111,4 +111,17 @@ Length m = 1.Meters(); // No longer possible
 Length m = Length.FromMeters(1); // Use this instead
 ```
 
+### Do not allow NaN or Infinity
+```c#
+// Instead of
+Length m = new Length(double.NaN, LengthUnit.Meter); // Throws ArgumentException
+if(double.IsNaN(m.Value))
+  // handle NaN
+
+// Do this
+Length? m = null;
+if(m == null)
+  // handle null
+```
+
 
