@@ -72,31 +72,6 @@ var l = Length.Parse("1  cm"); // Multi-space allowed
 var l = Length.Parse(" 1 cm "); // Input is trimmed
 ```
 
-### Change Temperature arithmetic back to use base unit Kelvin
-Instead of a special case for Temperature, we now have the exact same arithmetic as for other quantities.
-Previously subtracting two temperatures would return a `TemperatureDelta`. Instead, you can now add and subtract two temperatures and they will return a new `Temperature` with addition/subtraction performed in base unit Kelvin while maintaining the left hand argument's unit.
-
-```c#
-Temperature celsius30, celsius20; // Assume assigned..
-
-// Before
-var x = celsius30 + celsius20; // Not possible
-TemperatureDelta deltaCelsius10 = celsius30 - celsius20; // delta 10 degrees Celsius
-
-// After - this can get confusing if you are working with Celsius or Fahrenheit
-Temperature celsius323 = celsius30 + celsius20;
-Temperature minus263Celsius = celsius30 - celsius20;
-
-// For addition/subtraction when working with Celsius or Fahrenheit, you probably want to use TemperatureDelta
-TemperatureDelta deltaCelsius20 = TemperatureDelta.FromDegreesCelsius(20);
-Temperature celsius50 = celsius30 + deltaCelsius20;
-Temperature celsius10 = celsius30 - deltaCelsius20;
-
-// Or use these convenience methods
-Temperature deltaCelsius10 = celsius30.ToDelta(celsius20);
-TemperatureDelta deltaCelsius10 = TemperatureDelta.FromTemperatures(celsius30, celsius20);
-```
-
 ### Length2d removed
 Provide your own or use `Area` if applicable.
 
