@@ -2,10 +2,6 @@ The 4.0 release addresses a long wishlist of breaking changes accumulated over t
 
 This document lists the most common upgrade paths we expect you to come across when upgrading.
 
-**REQUEST FOR FEEDBACK UNTIL DECEMBER 17!**
-
-If you think some of the changes or upgrade paths don't make sense or you wish something was different, please add a comment in the [4.0 pull request](https://github.com/angularsen/UnitsNet/pull/487) while we are in beta. The stable release is scheduled for December 17.
-
 ### UnitSystem removed
 `UnitSystem` was first split up and removed into more specific classes. Later an entirely new `UnitSystem` was added to represent a choice of base unit dimensions.
 
