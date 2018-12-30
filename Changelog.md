@@ -1,7 +1,7 @@
 Breaking changes and old history is described below. For latest changes, see the [Releases](https://github.com/anjdreas/UnitsNet/releases) page.
 
 ### 4.0 - Reduce binary size and a address a long wishlist of breaking changes
-Date: Scheduled for December 17, 2018
+Date: December 17, 2018
 
 In two years UnitsNet has grown from 280 kB to 1.4 MB. A lot of it is due to unnecessary syntactic sugar for various number types and nullable types - for every of our 800+ units! It simply adds up to a big total. 
 
