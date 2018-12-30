@@ -95,4 +95,5 @@ if(m == null)
   // handle null
 ```
 
-
+### UnitsNet.Serialization.JsonNet 1.x to 4.x
+There are no breaking changes in this version jump, the change only reflects a new versioning strategy to share major semver version with UnitsNet. This means consumers need to upgrade this library to 4.x to use UnitsNet 4.x, but no other actions or migrations are needed.
