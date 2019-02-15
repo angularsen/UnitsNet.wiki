@@ -7,14 +7,14 @@ In order to build and run tests locally you need to have some tools installed.
 ### Generate code
 This is required for running `generate-code.bat`.
 
-* PowerShell 3.0
+* PowerShell 5.0
 
 ### Build and run tests
 This is required for building and running tests, either with Visual Studio of from commandline with `dotnet` tooling.
 
-* Visual Studio 2017 (the Community edition is free)
-* [`.NET Core SDK 1.1.7`](https://www.microsoft.com/net/download/dotnet-core/sdk-1.1.7) (`netstandard` targets, we should probably move to `2.x` SDK soon)
-* Optional: [`Windows 10 SDK 10.0.16299.0`](https://developer.microsoft.com/nb-no/windows/downloads/windows-10-sdk) for `UWP C#, VB, JS` and for `C++` (`WindowsRuntimeComponent` target, you can add this component with Visual Studio Installer)
+* [`.NET Core SDK 2.1+`](https://dotnet.microsoft.com/download) for building `netstandard2.0` and `net40` targets
+* Optional: Visual Studio 2017 for building Windows Runtime Component (WRC)
+* Optional: [`Windows 10 SDK 10.0.16299.0`](https://developer.microsoft.com/nb-no/windows/downloads/windows-10-sdk) for building WRC target used by Windows UWP apps built with JavaScript or C++, you can add this component with the Visual Studio Installer
 
 ## Code Style
 * If you have the [ReSharper plugin](https://www.jetbrains.com/resharper) installed, there are code formatting settings checked into the repository that will take effect automatically.
