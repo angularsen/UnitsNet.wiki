@@ -1,34 +1,45 @@
 Collaborators are able to release new nugets by pushing new versions of project files directly to the `master` branch, although the same could be achieved by pull requests from anyone. Usually we release a new version of nugets for every merged pull request, or for a batch of PRs if several were merged in.
 
-This section assumes you want to push a new set of nugets for the code that currently exists in `master` branch of `angularsen/UnitsNet` repo. You only need to bump the JSON serialization version if that code was touched or if a breaking change was introduced in the `UnitsNet` nuget.
-
-# Using Appveyor CI build server
+# Release New Nugets Using AppVeyor Build Server
 The build server will build and attempt to push nugets for every git push to the `master` branch. It will only succeed to push new nugets if the version changed since nuget.org does not accept publishing the same version twice.
 
-#### Prerequisites
+## Prerequisites
 
-Set up your local `master` branch to use `angularsen/UnitsNet` repo as upstream, and use your fork `myuser/UnitsNet` as upstream for all feature branches. [See guide](#initial-setup) on setting this up.
+Set up your local `master` branch to use `angularsen/UnitsNet` repo as upstream. Optionally, use your fork `myuser/UnitsNet` as upstream for feature branches. [See guide](#initial-setup) on setting this up.
 
-#### Steps
-
-* Checkout `master` and pull in latest changes: `git pull --rebase`
-* Bump version of `UnitsNet`, `UnitsNet.Signed` and `UnitsNet.WindowsRuntime` nugets (creates commit and tag)
-  * [/Build/bump-version-UnitsNet-major.bat](https://github.com/angularsen/UnitsNet/blob/master/Build/bump-version-UnitsNet-major.bat) **for breaking changes**
-  * [/Build/bump-version-UnitsNet-minor.bat](https://github.com/angularsen/UnitsNet/blob/master/Build/bump-version-UnitsNet-minor.bat) **for new things**
-  * [/Build/bump-version-UnitsNet-patch.bat](https://github.com/angularsen/UnitsNet/blob/master/Build/bump-version-UnitsNet-patch.bat) **for bug fixes**
-* If JSON changed, bump version of `UnitsNet.Serialization.Json` and `UnitsNet.Serialization.Json.Signed` nugets
-  * [/Build/bump-version-UnitsNet.Serialization.JsonNet-major.bat](/blob/master/Build/bump-version-UnitsNet.Serialization.JsonNet-major.bat), [-minor.bat](/blob/master/Build/bump-version-UnitsNet.Serialization.JsonNet-minor.bat) and [-patch.bat](/blob/master/Build/bump-version-UnitsNet.Serialization.JsonNet-patch.bat)
-* Push changes and tag(s): `git push --follow-tags`
-* [Create release by editing tag](/angularsen/UnitsNet/releases) in GitHub, copy in all notable commit messages since previous tag (usually pull request commits)
-* View build progress and details at https://ci.appveyor.com/project/angularsen/unitsnet
-
-## Example in Git for Windows - Bash
+## Typical example in Git for Windows / Bash
+This is what I do to publish new UnitsNet nugets. I have checked out `angularsen/UnitsNet` repo as my `origin` remote.
 ```
 git checkout master                          # Checkout master
-git pull --rebase                            # Pull latest origin/master, rebase any local commits on top
+git pull --fast-forward                      # Pull latest origin/master, fail if there are local commits
 ./Build/bump-version-UnitsNet-minor.bat      # Increase the version and create an annotated git tag
-git push --follow-tags                       # Push code and tag
+git log                                      # Verify that it is only the version commit about to be pushed
+git push --follow-tags                       # Push commits and tags
+git log --oneline --first-parent             # Compact log for copy & paste of commits into release page, see below
 ```
+
+* [Create GitHub release](/angularsen/UnitsNet/releases) by editing the newly published tag in GitHub releases page
+  - Replace the title `UnitsNet%2F4.10.0` with `UnitsNet/4.10.0`, it's a bug in GitHub
+  - Copy in all notable commit messages since previous tag (usually pull request commits)
+* Optionally, view build progress and details at https://ci.appveyor.com/project/angularsen/unitsnet
+
+## Versioning
+Versioning follows [SemVer](https://semver.org/).
+- Major **for breaking changes**
+- Minor **for new things**
+- Patch **for bug fixes**
+
+## Versioning scripts: UnitsNet
+When adding units or new features in UnitsNet, bump the version of `UnitsNet` and `UnitsNet.WindowsRuntimeComponent` nugets.
+  * [/Build/bump-version-UnitsNet-major.bat](https://github.com/angularsen/UnitsNet/blob/master/Build/bump-version-UnitsNet-major.bat)
+  * [/Build/bump-version-UnitsNet-minor.bat](https://github.com/angularsen/UnitsNet/blob/master/Build/bump-version-UnitsNet-minor.bat)
+  * [/Build/bump-version-UnitsNet-patch.bat](https://github.com/angularsen/UnitsNet/blob/master/Build/bump-version-UnitsNet-patch.bat)
+
+## Versioning scripts: UnitsNet.Serialization.Json
+If JSON serialization has changed or it is dependent on a newer version of UnitsNet, then the JSON library version should be bumped similar to above.
+  * [/Build/bump-version-UnitsNet.Serialization.JsonNet-major.bat](/blob/master/Build/bump-version-UnitsNet.Serialization.JsonNet-major.bat)
+  * [/Build/bump-version-UnitsNet.Serialization.JsonNet-minor.bat](/blob/master/Build/bump-version-UnitsNet.Serialization.JsonNet-minor.bat)
+  * [/Build/bump-version-UnitsNet.Serialization.JsonNet-patch.bat](/blob/master/Build/bump-version-UnitsNet.Serialization.JsonNet-patch.bat)
 
 # Initial setup
 The goal of this guide is to have a consistent setup of git remotes:
