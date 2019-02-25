@@ -1,7 +1,8 @@
 ## Merging pull requests
 1. Fix the PR title, it should be short and use the imperative/commanding form: `Add Frequency.BeatPerMinute`
 2. Use the `Squash and merge` option, this keeps the git history tidy
-3. After merging a PR, or a batch of PRs, you should [release a new NuGet](https://github.com/angularsen/UnitsNet/wiki/Collaborators:-Release-New-Nuget)
+3. If you have the option to delete the branch afterwards, please do so (branches on `angularsen` repo).
+4. After merging a PR, or a batch of PRs, you should [release a new NuGet](https://github.com/angularsen/UnitsNet/wiki/Collaborators:-Release-New-Nuget)
 
 ## Be nice
 If someone put the effort into creating a PR, even if it is way off and will be rejected, please respect the time they put into it and help them know what to do differently the next time.
