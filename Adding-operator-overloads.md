@@ -11,7 +11,7 @@ The reason is to have a consistent place to find the operator overloads and the 
 /// <summary>Get <see cref="Speed"/> from <see cref="Length"/> divided by <see cref="TimeSpan"/>.</summary>
 public static Speed operator /(Length length, TimeSpan timeSpan)
 {
-    return Speed.FromMetersPerSecond(length.Meters/timeSpan.TotalSeconds);
+    return Speed.FromMetersPerSecond(length.Meters / timeSpan.TotalSeconds);
 }
 ```
 
