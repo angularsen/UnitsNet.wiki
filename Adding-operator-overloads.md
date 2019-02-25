@@ -8,11 +8,11 @@ The reason is to have a consistent place to find the operator overloads and the 
 ### Example
 [/UnitsNet/CustomCode/Quantities/Length.extra.cs](https://github.com/angularsen/UnitsNet/blob/master/UnitsNet/CustomCode/Quantities/Length.extra.cs#L107-L110)
 ```c#
-        /// <summary>Get <see cref="Speed"/> from <see cref="Length"/> divided by <see cref="TimeSpan"/>.</summary>
-        public static Speed operator /(Length length, TimeSpan timeSpan)
-        {
-            return Speed.FromMetersPerSecond(length.Meters/timeSpan.TotalSeconds);
-        }
+/// <summary>Get <see cref="Speed"/> from <see cref="Length"/> divided by <see cref="TimeSpan"/>.</summary>
+public static Speed operator /(Length length, TimeSpan timeSpan)
+{
+    return Speed.FromMetersPerSecond(length.Meters/timeSpan.TotalSeconds);
+}
 ```
 
 
