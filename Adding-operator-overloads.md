@@ -1,4 +1,4 @@
-There is a large number of operator overloads, to facilitate strongly typed computations such as `Speed speed = Length.FromMeters(100) / TimeSpan.FromSeconds(9);`. 
+There is a large number of operator overloads, to facilitate strongly typed computations such as `Speed speed = Length.FromMeters(100) / TimeSpan.FromSeconds(9)`. 
 
 1. Put operator overload in `Length.extra.cs` if the **first parameter** is `Length`
 2. Add a short xmldoc summary as per the example below. You can add more descriptions if it is useful.
