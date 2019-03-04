@@ -1,40 +1,21 @@
-So you want to add a unit or a new quantity that is not yet included in Units.NET? 
-Great! Let me show you how.
+So you want to add quantity or unit that is not yet part of Units.NET? 
+Great! Here is how you do it.
 
 ## Requirements
 In order to build and run tests locally you need to have some tools installed.
 
-### Generate code
-This is required for running `generate-code.bat`.
+* PowerShell 5.0 to generate code with `generate-code.bat`
+* [`.NET Core SDK 2.1+`](https://dotnet.microsoft.com/download) to build `netstandard2.0` and `net40` targets
 
-* PowerShell 5.0
-
-### Build and run tests
-This is required for building and running tests, either with Visual Studio of from commandline with `dotnet` tooling.
-
-* [`.NET Core SDK 2.1+`](https://dotnet.microsoft.com/download) for building `netstandard2.0` and `net40` targets
-* Optional: Visual Studio 2017 for building Windows Runtime Component (WRC)
-* Optional: [`Windows 10 SDK 10.0.16299.0`](https://developer.microsoft.com/nb-no/windows/downloads/windows-10-sdk) for building WRC target used by Windows UWP apps built with JavaScript or C++, you can add this component with the Visual Studio Installer
-
-## Code Style
-* If you have the [ReSharper plugin](https://www.jetbrains.com/resharper) installed, there are code formatting settings checked into the repository that will take effect automatically.
-* If you don't use ReSharper, at least follow the same conventions as in the existing code.
-
-## GitHub Basics
-I assume you already know the basics of GitHub. If not, take a look here:
-* [Forking](https://help.github.com/articles/fork-a-repo)
-* [Sending a pull request](https://help.github.com/articles/about-pull-requests/)
-
-If you still have any questions, please don't hesitate to contact me.
+Optional: 
+- Visual Studio 2017 and [`Windows 10 SDK 10.0.16299.0`](https://developer.microsoft.com/nb-no/windows/downloads/windows-10-sdk) to build [Windows Runtime Component (WRC)](https://docs.microsoft.com/en-us/windows/uwp/winrt-components/creating-windows-runtime-components-in-csharp-and-visual-basic) target. Don't worry, you normally don't need this unless you want to target certain types of UWP apps built with WinJS or C++. The build server will build it for you.
 
 ## Quick Summary of Steps
 Units.NET uses PowerShell + JSON templates to simplify the process of adding new units and unit classes.
 
-Example pull request: [Add units of information](https://github.com/anjdreas/UnitsNet/pull/35)
-
 ### 1. Add or modify JSON file for unit class
   * Place in [Common/UnitDefinitions](https://github.com/angularsen/UnitsNet/tree/master/Common/UnitDefinitions)
-  * See how other units are defined as reference
+  * See for example [Length.json](https://github.com/angularsen/UnitsNet/tree/master/Common/UnitDefinitions/Length.json) as a reference
   * Conventions:
     * Multiply for `FromBaseToUnit` and divide for `FromUnitToBase`, so that `Length.Centimeter` is defined as `"FromBaseToUnit": "x*100"` and `"FromUnitToBase": "x/100"` where base unit is `Meter`
     * Prefer `1e3` and `1e-5` notation instead of `1000` and `0.00001`
@@ -64,8 +45,7 @@ Make sure all the tests pass.
 Either run [build.bat](https://github.com/angularsen/UnitsNet/blob/master/build.bat) or run the tests from within Visual Studio with ReSharper or the built-in test runner.
 
 ### 6. Create pull request
-Follow GitHub's documentation on how to create pull requests.
-https://help.github.com/articles/creating-a-pull-request/
+Please see [GitHub: Creating a pull request](https://help.github.com/articles/creating-a-pull-request/). If you still have any questions, please ask on our [Gitter chat](https://gitter.im/UnitsNet/Lobby) or [create an issue](https://github.com/angularsen/UnitsNet/issues/new/choose).
 
 ## Logarithmic Units ##
 Units.NET supports logarithmic units by adding `Logarithmic` and `LogarithmicScalingFactor` (optional) properties. 
@@ -79,3 +59,7 @@ Step 1. Add property `"Logarithmic": "True"` to the JSON file, just after `BaseU
 Step 4. Provide custom implementations for logarithmic addition and subtraction unit tests. See [LevelTests.cs](https://github.com/anjdreas/UnitsNet/blob/master/UnitsNet.Tests/CustomCode/LevelTests.cs) for an example.
 
 Refer to [Level.json](https://github.com/angularsen/UnitsNet/tree/master/Common/UnitDefinitions/Level.json) as an example implementation of logarithmic units.
+
+## Code Style
+* If you have the [ReSharper plugin](https://www.jetbrains.com/resharper) installed, there are code formatting settings checked into the repository that will take effect automatically.
+* If you don't use ReSharper, at least follow the same conventions as in the existing code.
