@@ -15,7 +15,19 @@ Units.NET uses PowerShell + JSON templates to simplify the process of adding new
 
 ### 1. Add or modify JSON file for unit class
   * Place in [Common/UnitDefinitions](https://github.com/angularsen/UnitsNet/tree/master/Common/UnitDefinitions)
-  * See for example [Length.json](https://github.com/angularsen/UnitsNet/tree/master/Common/UnitDefinitions/Length.json) as a reference
+  * See for example [Length.json](https://github.com/angularsen/UnitsNet/tree/master/Common/UnitDefinitions/Length.json) as a reference, in particular these may be worth mentioning:
+    - `BaseDimensions`: the base unit dimensions of the quantity, such as `"L": 1` for `Length` and `"L": 2` for `Area` (`Length*Length`). The [7 base units](https://en.wikipedia.org/wiki/SI_base_unit#Seven_SI_base_units) are:
+      - `L` - Length
+      - `M` - Mass
+      - `T` - Temperature
+      - `I` - ElectricCurrent
+      - `Θ` - Temperature
+      - `N` - AmountOfSubstance
+      - `J` - LuminousIntensity
+    - `BaseUnits`: the [base units](https://en.wikipedia.org/wiki/SI_base_unit#Seven_SI_base_units) of a unit
+      - `AreaUnit.SquareCentimeter` has base units `{ "L": "Centimeter" }`
+      - `ForceUnit.Newton` has base units `{ "L": "Meter", "M": "Kilogram", "T": "Second" }`
+      - TODO How to easily find this?
   * Conventions:
     * Multiply for `FromBaseToUnit` and divide for `FromUnitToBase`, so that `Length.Centimeter` is defined as `"FromBaseToUnit": "x*100"` and `"FromUnitToBase": "x/100"` where base unit is `Meter`
     * Prefer `1e3` and `1e-5` notation instead of `1000` and `0.00001`
