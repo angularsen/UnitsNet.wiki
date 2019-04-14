@@ -53,7 +53,8 @@ new Length(1, myBritishEngineeringUnitSystem).ToString() // "1 ft"
 - `AreaUnit.SquareCentimeter` has `{ "L": "Centimeter" }`, because we ignore dimensions (L=2)
 - `VolumeUnit.Cubicfeet` has `{ "L": "Foot" }`, because we ignore dimensions (L=3)
 - `ForceUnit.Newton` has `{ "L": "Meter", "M": "Kilogram", "T": "Second" }`, because `N = 1 kg * 1 m / s² = Kilogram * Meter / Second²` and we ignore the dimensions
-- `ForceUnit.PoundForce` because `{ "L": "Foot", "M": "Pound", "T": "Second" }`, [because](https://ipfs.io/ipfs/QmXoypizjW3WknFiJnKLwHCnL72vedxjQkDDP1mXWo6uco/wiki/Foot%E2%80%93pound%E2%80%93second_system.html) `N = 1 lbm * 1 ft / s² = Pound * Foot / Second²` and we ignore the dimensions
+- `ForceUnit.PoundForce` has `{ "L": "Foot", "M": "Pound", "T": "Second" }`, [because](https://ipfs.io/ipfs/QmXoypizjW3WknFiJnKLwHCnL72vedxjQkDDP1mXWo6uco/wiki/Foot%E2%80%93pound%E2%80%93second_system.html) `N = 1 lbm * 1 ft / s² = Pound * Foot / Second²` and we ignore the dimensions
+- `MassConcentrationUnit.GramPerDeciliter` has `{ "L": "Centimeter", "M": "Gram" }`, because `Deciliter = 1 cm * 1cm * 1cm = Centimeter³` and we ignore the dimensions
 
 ##### Examples of units with no meaningful mapping to SI base units :warning:
 The only consequence of not specifying `BaseUnits` is that you cannot construct these units by passing a `UnitSystem` to the quantity constructor as in the example above.
