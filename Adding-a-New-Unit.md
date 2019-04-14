@@ -15,27 +15,51 @@ Units.NET uses PowerShell + JSON templates to simplify the process of adding new
 
 ### 1. Add or modify JSON file for unit class
   * Place in [Common/UnitDefinitions](https://github.com/angularsen/UnitsNet/tree/master/Common/UnitDefinitions)
-  * See for example [Length.json](https://github.com/angularsen/UnitsNet/tree/master/Common/UnitDefinitions/Length.json) as a reference, in particular these may be worth mentioning:
-    - `BaseDimensions`: the base unit dimensions of the quantity, such as `"L": 1` for `Length` and `"L": 2` for `Area` (`Length*Length`). The [7 base units](https://en.wikipedia.org/wiki/SI_base_unit#Seven_SI_base_units) are:
-      - `L` - Length
-      - `M` - Mass
-      - `T` - Temperature
-      - `I` - ElectricCurrent
-      - `Θ` - Temperature
-      - `N` - AmountOfSubstance
-      - `J` - LuminousIntensity
-    - `BaseUnit`: the intermediate unit when converting from one unit to another with `FromUnitToBaseFunc` and `FromBaseToUnitFunc` conversion functions. It is typically chosen as an SI derived unit (`Meter`, `Newtonmeter`, `Squaremeter` etc).
-    - `BaseUnits` (optional): the [SI base units](https://en.wikipedia.org/wiki/SI_base_unit#Seven_SI_base_units) of a unit (not to be confused with the quantity's `BaseUnit`)
-      - If specified, you can create quantities with consistent units for a given unit system, like this: `new Length(1, UnitSystem.SI).ToString() // "1 m"`
-      - Example: `AreaUnit.SquareCentimeter` has base units `{ "L": "Centimeter" }`
-      - Example: `ForceUnit.Newton` has base units `{ "L": "Meter", "M": "Kilogram", "T": "Second" }`
-      - :warning: Not all units make sense to have `BaseUnits` defined, such as dimensionless units (`RatioUnit.DecimalFraction`) or units with not obvious mapping to SI base units (`LengthUnit.PrinterPoint`, `MassUnit.Stone`).
-  * Conventions:
-    * Multiply for `FromBaseToUnit` and divide for `FromUnitToBase`, so that `Length.Centimeter` is defined as `"FromBaseToUnit": "x*100"` and `"FromUnitToBase": "x/100"` where base unit is `Meter`
-    * Prefer `1e3` and `1e-5` notation instead of `1000` and `0.00001`
-    * Prefer a constant if the conversion factor is finite and well known (`Inch FromUnitToBase: x*2.54e-2`)
-    * Prefer a calculation if the conversion factor is infinite (`PrinterPoint FromUnitToBase: (x/72.27)*2.54e-2`)
-    * For irrational (infinite) conversion factors, use as many as you can up to 12 [significant figures](https://en.wikipedia.org/wiki/Significant_figures)
+  * See for example [Length.json](https://github.com/angularsen/UnitsNet/tree/master/Common/UnitDefinitions/Length.json) as a reference.
+
+#### Conventions
+* Multiply for `FromBaseToUnit` and divide for `FromUnitToBase`, so that `Length.Centimeter` is defined as `"FromBaseToUnit": "x*100"` and `"FromUnitToBase": "x/100"` where base unit is `Meter`
+* Prefer `1e3` and `1e-5` notation instead of `1000` and `0.00001`
+* Prefer a constant if the conversion factor is finite and well known (`Inch FromUnitToBase: x*2.54e-2`)
+* Prefer a calculation if the conversion factor is infinite (`PrinterPoint FromUnitToBase: (x/72.27)*2.54e-2`)
+* For irrational (infinite) conversion factors, use as many as you can up to 12 [significant figures](https://en.wikipedia.org/wiki/Significant_figures)
+
+#### `BaseDimensions`
+The base unit dimensions of the quantity, such as `"L": 1` for `Length` and `"L": 2` for `Area` (`Length*Length`).
+
+The [7 SI base units](https://en.wikipedia.org/wiki/SI_base_unit#Seven_SI_base_units) are:
+- `L` - Length
+- `M` - Mass
+- `T` - Temperature
+- `I` - ElectricCurrent
+- `Θ` - Temperature
+- `N` - AmountOfSubstance
+- `J` - LuminousIntensity
+
+#### `BaseUnit` - the intermediate unit of a quantity
+when converting from one unit to another with `FromUnitToBaseFunc` and `FromBaseToUnitFunc` conversion functions. It is typically chosen as an SI derived unit (`Meter`, `Newtonmeter`, `Squaremeter` etc). This choice affects the precision of conversions for much bigger/smaller units than `BaseUnit`.
+
+#### `BaseUnits` (optional) - the [SI base units](https://en.wikipedia.org/wiki/SI_base_unit#Seven_SI_base_units) of a unit
+Don't confuse this with the quantity's `BaseUnit`, which is [discussed to be renamed](https://github.com/angularsen/UnitsNet/issues/563#issuecomment-467029946).
+
+If specified, you can create quantities with consistent units for a given unit system:
+```c#
+new Length(1, UnitSystem.SI).ToString() // "1 m"
+new Length(1, myBritishEngineeringUnitSystem).ToString() // "1 ft"
+```
+
+##### Examples on `BaseUnits` values:
+- `LengthUnit.Inch` has `{ "L": "Inch" }` (L=1)
+- `AreaUnit.SquareCentimeter` has `{ "L": "Centimeter" }`, because we ignore dimensions (L=2)
+- `VolumeUnit.Cubicfeet` has `{ "L": "Foot" }`, because we ignore dimensions (L=3)
+- `ForceUnit.Newton` has `{ "L": "Meter", "M": "Kilogram", "T": "Second" }`, because `N = 1 kg * 1 m / s² = Kilogram * Meter / Second²` and we ignore the dimensions
+- `ForceUnit.PoundForce` because `{ "L": "Foot", "M": "Pound", "T": "Second" }`, [because](https://ipfs.io/ipfs/QmXoypizjW3WknFiJnKLwHCnL72vedxjQkDDP1mXWo6uco/wiki/Foot%E2%80%93pound%E2%80%93second_system.html) `N = 1 lbm * 1 ft / s² = Pound * Foot / Second²` and we ignore the dimensions
+
+##### Examples of units with no meaningful mapping to SI base units :warning:
+The only consequence of not specifying `BaseUnits` is that you cannot construct these units by passing a `UnitSystem` to the quantity constructor as in the example above.
+
+- `VolumeUnit.ImperialGallon` has no `BaseUnits`, because `Volume = Length³` and there is no length unit that when multiplied three times would result in imperial gallon.
+- `RatioUnit.DecimalFraction` has no `BaseUnits`, because dimensionless units are not made up by any SI base units.
 
 ### 2. Run [generate-code.bat](https://github.com/angularsen/UnitsNet/blob/master/generate-code.bat)
 to generate unit classes, unit enumerations and base class for tests.
