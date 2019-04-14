@@ -24,10 +24,12 @@ Units.NET uses PowerShell + JSON templates to simplify the process of adding new
       - `Θ` - Temperature
       - `N` - AmountOfSubstance
       - `J` - LuminousIntensity
-    - `BaseUnits`: the [base units](https://en.wikipedia.org/wiki/SI_base_unit#Seven_SI_base_units) of a unit
-      - `AreaUnit.SquareCentimeter` has base units `{ "L": "Centimeter" }`
-      - `ForceUnit.Newton` has base units `{ "L": "Meter", "M": "Kilogram", "T": "Second" }`
-      - TODO How to easily find this?
+    - `BaseUnit`: the intermediate unit when converting from one unit to another with `FromUnitToBaseFunc` and `FromBaseToUnitFunc` conversion functions. It is typically chosen as an SI derived unit (`Meter`, `Newtonmeter`, `Squaremeter` etc).
+    - `BaseUnits` (optional): the [SI base units](https://en.wikipedia.org/wiki/SI_base_unit#Seven_SI_base_units) of a unit (not to be confused with the quantity's `BaseUnit`)
+      - If specified, you can create quantities with consistent units for a given unit system, like this: `new Length(1, UnitSystem.SI).ToString() // "1 m"`
+      - Example: `AreaUnit.SquareCentimeter` has base units `{ "L": "Centimeter" }`
+      - Example: `ForceUnit.Newton` has base units `{ "L": "Meter", "M": "Kilogram", "T": "Second" }`
+      - :warning: Not all units make sense to have `BaseUnits` defined, such as dimensionless units (`RatioUnit.DecimalFraction`) or units with not obvious mapping to SI base units (`LengthUnit.PrinterPoint`, `MassUnit.Stone`).
   * Conventions:
     * Multiply for `FromBaseToUnit` and divide for `FromUnitToBase`, so that `Length.Centimeter` is defined as `"FromBaseToUnit": "x*100"` and `"FromUnitToBase": "x/100"` where base unit is `Meter`
     * Prefer `1e3` and `1e-5` notation instead of `1000` and `0.00001`
