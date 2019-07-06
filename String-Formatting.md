@@ -13,6 +13,11 @@ length.ToString(new CultureInfo("ru-RU")); // 3,14 см
 
 // Converted
 length.As(LengthUnit.Meters).ToString(); // 0.13 m
+
+// Use .NET's built-in formatting methods
+Console.WriteLine("Length is {0:v} {0:a}", l); // "Length is 3.14159265358979 ft"
+string.Format("Length is {0:v} {0:a}", l); // "Length is 3.14159265358979 ft"
+$"Length is {l:v} {l:a}"; // "Length is 3.14159265358979 ft"
 ```
 
 ## Standard Quantity Format Strings
