@@ -19,4 +19,4 @@ People asking about something may not know the library well or how to technicall
 ## Invite active contributors to become project maintainers
 It is very important to grow the list of project maintainers to keep the library alive. Interest in the library will typically wane over time for most people, so to keep the interest up we need to on-board new maintainers. I have had nothing but great experiences in adding people. If they have more than a handful of pull requests with reasonable quality and they keep coming back for a time period of more than a few weeks, that is a strong indicator they will be both interested and capable in helping out for an extended period of time.
 
-I have always been very clear that I expect very little commitment from anyone other than helping out replying to issues and reviewing PRs whenever they feel they have the time. Anything beyond that is just a bonus.
+I have always been very clear that I expect very little commitment besides helping out replying to issues and reviewing PRs whenever they feel they have the time. Anything beyond that is just a bonus.
