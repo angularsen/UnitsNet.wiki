@@ -11,10 +11,10 @@ If someone put the effort into creating a PR, even if it is way off and will be 
 If someone comes asking about a new feature or a bug, don't just go and fix it. Help them do it.
 
 ### It adds future contributors and project maintainers
-Getting a contribution accepted for a project they use in their daily work or hobby is very rewarding and will often keep them coming back for more once they get past the initial hurdle of learning the codebase and build systems for a project. For many this will be their first contribution to open source at all and helps the open source community grow.
+Getting a contribution accepted for a project they use in their daily work or hobby is very rewarding and will often keep them coming back for more once they get past the initial hurdle of learning the code base and build systems for a project. For many this will be their first contribution to open source at all and helps the open source community grow.
 
 ### They often know best
-People asking about something may not know the library well or how to technically fit the change the best way. That's where project maintainers come in. They do however know exactly how to they want to consume the said feature or for bugs they have a good way to reproduce. Especially for quantities and conversions in less known domains, this is extremely valuable to get it right.
+People asking about something may not know the library well or how to technically fit the change the best way. That's where project maintainers come in. They do however know exactly how to they want to consume the said feature or for bugs they have a good way to reproduce. Especially for quantities and conversions in less known domains, this is extremely valuable to get right.
 
 ## Invite active contributors to become project maintainers
 It is very important to grow the list of project maintainers to keep the library alive. Interest in the library will typically wane over time for most people, so to keep the interest up we need to on-board new maintainers. I have had nothing but great experiences in adding people. If they have more than a handful of pull requests with reasonable quality and they keep coming back for a time period of more than a few weeks, that is a strong indicator they will be both interested and capable in helping out for an extended period of time.
