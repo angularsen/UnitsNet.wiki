@@ -4,7 +4,7 @@ Great! Here is how you do it.
 ## Requirements
 In order to build and run tests locally you need to have some tools installed.
 
-* [`.NET Core SDK 2.1+`](https://dotnet.microsoft.com/download) to generate code with `generate-code.bat` and to build `netstandard2.0` and `net40` targets
+* [`.NET Core SDK 2.1+`](https://dotnet.microsoft.com/download) to generate and build code
 
 Optional: 
 - Visual Studio 2017 and [`Windows 10 SDK 10.0.16299.0`](https://developer.microsoft.com/nb-no/windows/downloads/windows-10-sdk) to build [Windows Runtime Component (WRC)](https://docs.microsoft.com/en-us/windows/uwp/winrt-components/creating-windows-runtime-components-in-csharp-and-visual-basic) target. Don't worry, you normally don't need this unless you want to target certain types of UWP apps built with WinJS or C++. The build server will build it for you.
