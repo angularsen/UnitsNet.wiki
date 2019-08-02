@@ -4,14 +4,13 @@ Great! Here is how you do it.
 ## Requirements
 In order to build and run tests locally you need to have some tools installed.
 
-* PowerShell 5.0 to generate code with `generate-code.bat`
-* [`.NET Core SDK 2.1+`](https://dotnet.microsoft.com/download) to build `netstandard2.0` and `net40` targets
+* [`.NET Core SDK 2.1+`](https://dotnet.microsoft.com/download) to generate code with `generate-code.bat` and to build `netstandard2.0` and `net40` targets
 
 Optional: 
 - Visual Studio 2017 and [`Windows 10 SDK 10.0.16299.0`](https://developer.microsoft.com/nb-no/windows/downloads/windows-10-sdk) to build [Windows Runtime Component (WRC)](https://docs.microsoft.com/en-us/windows/uwp/winrt-components/creating-windows-runtime-components-in-csharp-and-visual-basic) target. Don't worry, you normally don't need this unless you want to target certain types of UWP apps built with WinJS or C++. The build server will build it for you.
 
 ## Quick Summary of Steps
-Units.NET uses PowerShell + JSON templates to simplify the process of adding new units and unit classes.
+Units.NET uses [CodeGen](https://github.com/angularsen/UnitsNet/tree/master/CodeGen), a C# command line app that reads [JSON files with quantity and unit definitions](https://github.com/angularsen/UnitsNet/tree/master/Common/UnitDefinitions) and generates C# code. Adding a unit is a matter of changing a JSON file, running `generate-code.bat` file and specifying the test case value for the new unit. Easy peasy. Below are the detailed steps.
 
 ### 1. Add or modify JSON file for unit class
   * Place in [Common/UnitDefinitions](https://github.com/angularsen/UnitsNet/tree/master/Common/UnitDefinitions)
