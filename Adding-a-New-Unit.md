@@ -29,7 +29,7 @@ The base unit dimensions of the quantity, such as `"L": 1` for `Length` and `"L"
 The [7 SI base units](https://en.wikipedia.org/wiki/SI_base_unit#Seven_SI_base_units) are:
 - `L` - Length
 - `M` - Mass
-- `T` - Temperature
+- `T` - Time
 - `I` - ElectricCurrent
 - `Θ` - Temperature
 - `N` - AmountOfSubstance
