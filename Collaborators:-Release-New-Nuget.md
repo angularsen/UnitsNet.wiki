@@ -19,8 +19,9 @@ git log --oneline --first-parent             # Compact log for copy & paste of c
 ```
 
 * [Create GitHub release](/angularsen/UnitsNet/releases) by editing the newly published tag in GitHub releases page
-  - Replace the title `UnitsNet%2F4.10.0` with `UnitsNet/4.10.0`, it's a bug in GitHub
+  - The title should read something like `UnitsNet/4.10.0`
   - Copy in all notable commit messages since previous tag (usually pull request commits)
+  - Post a link to the release in the respective pull requests, so it is easy to backtrack what release a PR was included in
 * Optionally, view build progress and details at https://ci.appveyor.com/project/angularsen/unitsnet
 
 ## Versioning
