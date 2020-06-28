@@ -1,4 +1,4 @@
-So you want to add quantity or unit that is not yet part of Units.NET? 
+So you want to add a quantity or unit that is not yet part of Units.NET? 
 Great! Here is how you do it.
 
 ## Requirements
