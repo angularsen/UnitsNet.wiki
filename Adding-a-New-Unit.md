@@ -88,7 +88,7 @@ This step _might_ no longer be necessary, I think Visual Studio 2017 and the new
   * Example: `InchesInOneMeter` in [LengthTests.cs](https://github.com/anjdreas/UnitsNet/blob/master/UnitsNet.Tests/CustomCode/LengthTests.cs#L35)
     * I find the conversion factor to be `39.37007874` from an online unit conversion calculator, it has 10 significant figures so that is plenty
     * I add the code: `protected override double InchesInOneMeter => 39.37007874;`
-    * I Google to double-check: `Inches In OneMeter` and it tells me `1 Meter = 39.3701 Inches` (Google typically has fewer significant figures)
+    * I Google to double-check: `Inches In 1 Meter` and it tells me `1 Meter = 39.3701 Inches` (Google typically has fewer significant figures)
     * If Google can't help me, I find a second source to confirm the conversion factor (another conversion website, wikipedia, Wolfram Alpha etc)
     * I check again by intuition, is there really around 40 inches in a meter? Yes, sounds about right.
 
