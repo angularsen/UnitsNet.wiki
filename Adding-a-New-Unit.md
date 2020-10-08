@@ -12,7 +12,7 @@ Here are some examples of quantities we generally don't favor in the library:
   - ❓ Unit-less quantities like ratios. Consider using `Ratio` or creating your own type.
   - 1️⃣ Quantities with only a single unit and no conversions to other quantities. One of the major reasons for adding quantities to this library is the ability to convert between units.
 
-We have made some exceptions to these "rules" for quantities we found useful or widely used enough to include, so start a discussion with us and we will figure it out.
+We have made some exceptions to these "rules" for quantities we considered widely used, so start a discussion with us and we will figure it out.
 
 Ok, enough of that. Let's move on! 😃
 
