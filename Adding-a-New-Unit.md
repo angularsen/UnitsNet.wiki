@@ -10,7 +10,7 @@ To avoid putting in a lot of work just to get rejected, please [Create a feature
 Here are some examples of quantities we generally don't favor in the library:
   - 🥝 Exotic quantities and units. If there isn't a wiki page for it and the Google search returns ¯\\_(ツ)_/¯, then it may not be widely used enough to make the cut.
   - ❓ Unit-less quantities like ratios. Consider using `Ratio` or creating your own type.
-  - 1️⃣ Quantities with only a single unit and no conversions to other quantities either. One of the major reasons for adding quantities to this library is the ability to convert between units.
+  - 1️⃣ Quantities with only a single unit and no conversions to other quantities. One of the major reasons for adding quantities to this library is the ability to convert between units.
 
 We have made some exceptions to these "rules" for quantities we found useful or widely used enough to include, so start a discussion with us and we will figure it out.
 
