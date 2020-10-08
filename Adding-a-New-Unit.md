@@ -1,6 +1,21 @@
 So you want to add a quantity or unit that is not yet part of Units.NET? 
 Great! Here is how you do it.
 
+## Before you start!
+
+Sometimes we just have to say no. Sorry! 😅 We simply want to avoid bloating the library.
+
+To avoid putting in a lot of work just to get rejected, please [Create a feature request](https://github.com/angularsen/UnitsNet/issues/new?assignees=&labels=enhancement&template=feature_request.md&title=) first to describe what you would like to add.
+
+Here are some examples of quantities we don't want in the library:
+  - 🥝 Exotic quantities and units. If there isn't a wiki page for it and the Google search returns ¯\\_(ツ)_/¯, then it may not be known enough to make the cut.
+  - 🕵️ Unit-less quantities, like [Reynolds number](https://en.wikipedia.org/wiki/Reynolds_number). Consider using `Ratio` or creating your own type.
+  - 1️⃣ Quantities with only a single unit and no conversions to other quantities either. One of the major reasons of adding quantities to this library is the ability to convert between units.
+
+We have made some exceptions to these "rules" for quantities we found useful or widely used enough to include, so start a discussion with us and we will figure it out.
+
+Ok, enough of that. Let's move on! 😃
+
 ## Requirements
 In order to build and run tests locally you need to have some tools installed.
 
