@@ -1,4 +1,6 @@
-If you are looking to add new quantities or units to the official `UnitsNet` nuget, please see https://github.com/angularsen/UnitsNet/wiki/Adding-a-New-Unit.
+In some cases, you may want to add your own custom units and quantities, represented as `IQuantity` for parsing and converting between units.
+
+If you are looking to add new quantities or units to the `UnitsNet` nuget, please see https://github.com/angularsen/UnitsNet/wiki/Adding-a-New-Unit.
 
 Units.NET structure
 ---
