@@ -27,7 +27,6 @@ Convert 10 tons to:
 #### Map unit enum values to unit abbreviations
 
 ```c#
-// Map enum values to abbreviations
 UnitAbbreviationsCache.Default.MapUnitToDefaultAbbreviation(HowMuchUnit.Some, "sm");
 UnitAbbreviationsCache.Default.MapUnitToDefaultAbbreviation(HowMuchUnit.Lots, "lts");
 UnitAbbreviationsCache.Default.MapUnitToDefaultAbbreviation(HowMuchUnit.Tons, "tns");
