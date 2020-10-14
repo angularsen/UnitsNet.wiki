@@ -1,42 +1,136 @@
-**This page is about extending with CUSTOM units, which means quantities and units that are not part of the official build. This scenario is not well supported and not well thought out, so consider this page rambling early thoughts as base for future discussion.**
-
 If you are looking to add new quantities or units to the official `UnitsNet` nuget, please see https://github.com/angularsen/UnitsNet/wiki/Adding-a-New-Unit.
 
 Units.NET structure
 ---
 Units.NET roughly consists of these parts:
-* Quantities, like `Length` and `Force`
-* Unit enum values, like `LengthUnit.Meter` and `ForceUnit.Newton`
-* `UnitSystem` for looking up unit abbreviations and unit enums in various cultures, used by `ToString()` and `Parse()` in unit classes
+* Quantities like `Length` and `Force`
+* Unit enum values like `LengthUnit.Meter` and `ForceUnit.Newton`
+* `UnitAbbreviationsCache`, `UnitParser`, `QuantityParser` and `UnitConverter` for parsing and converting quantities and units
 * JSON files for defining units, conversion functions and abbreviations
-* Powershell scripts for generating unit classes, unit enums and test code stubs
+* CodeGen.exe to generate C# code based on JSON files
 
-What does extending with custom units even mean?
----
-At this point, I'm not really sure! :-)
+### Example: Custom quantity `HowMuch` with units `HowMuchUnit`
 
-What I can think of is:
-
-#### Reuse the code generator scripts for new quantities
-Let's say `MagicMass` is a special kind of mass that the official library does not want to add, because it is too esoteric. It has the units `MagicKilogram` and `MagicTonne` and you want to generate your own `struct MagicMass` type with with all the unit conversion code, parsing, ToString() and so on that you are used to in Units.NET.
-
-I'm not sure what the exact steps are, but you would probably create this as a new library and copy in all the scripts and JSON files and modify these to your needs. For instance, you would probably want a different namespace and you probably don't want to duplicate the core code such as `UnitSystem` so you would have to strip out a lot of the stuff that already exists in `UnitsNet`. If you want to start from scratch and not have a dependency on `UnitsNet`, you could keep most of the code as-is.
-
-#### Add unit enum types at runtime and reuse for `ToString()` and `Parse()`
-
-You can achieve this with something like this:
+#### Sample output
 ```
-CultureInfo cultureInfo = CultureInfo.GetCultureInfo("en-US");
-UnitSystem unitSystem = UnitSystem.GetCached(cultureInfo);
-unitSystem.MapUnitToAbbreviation(FooUnit.Bar, "bar");
+GetDefaultAbbreviation(): sm, lts, tns
+Parse<HowMuchUnit>(): Some, Lots, Tons
 
-Assert.AreEqual("bar", unitSystem.GetDefaultAbbreviation(FooUnit.Bar));
-Assert.AreEqual(FooUnit.Bar, unitSystem.Parse<FooUnit>("bar");
+Convert 10 tons to:
+200 sm
+100 lts
+10 tns
 ```
 
-I'm not sure how useful this is, but at least this is already possibly.
+#### Map unit enum values to unit abbreviations
 
+```c#
+// Map enum values to abbreviations
+UnitAbbreviationsCache.Default.MapUnitToDefaultAbbreviation(HowMuchUnit.Some, "sm");
+UnitAbbreviationsCache.Default.MapUnitToDefaultAbbreviation(HowMuchUnit.Lots, "lts");
+UnitAbbreviationsCache.Default.MapUnitToDefaultAbbreviation(HowMuchUnit.Tons, "tns");
+```
 
-## Candidates for custom units
-* Industry specific units, such as [well logging](http://en.wikipedia.org/wiki/Well_logging)
-* Obscure or not widely used units, such as [Gamma Ray American Petroleum Institute Unit](http://petrowiki.org/Gamma_ray_logs)
+#### Lookup unit abbrevations from enum values
+
+```c#
+Console.WriteLine("GetDefaultAbbreviation(): " + string.Join(", ", 
+	UnitAbbreviationsCache.Default.GetDefaultAbbreviation(HowMuchUnit.Some), // "sm"
+	UnitAbbreviationsCache.Default.GetDefaultAbbreviation(HowMuchUnit.Lots), // "lts"
+	UnitAbbreviationsCache.Default.GetDefaultAbbreviation(HowMuchUnit.Tons)	 // "tns"
+));
+```
+
+#### Parse unit abbreviations back to enum values
+
+```c#
+Console.WriteLine("Parse<HowMuchUnit>(): " + string.Join(", ",
+	UnitParser.Default.Parse<HowMuchUnit>("sm"),  // Some
+	UnitParser.Default.Parse<HowMuchUnit>("lts"), // Lots
+	UnitParser.Default.Parse<HowMuchUnit>("tns")  // Tons
+));
+```
+
+#### Convert between units of custom quantity
+
+```c#
+var unitConverter = UnitConverter.Default;
+unitConverter.SetConversionFunction<HowMuch>(HowMuchUnit.Lots, HowMuchUnit.Some, x => new HowMuch(x.Value * 2, HowMuchUnit.Some));
+unitConverter.SetConversionFunction<HowMuch>(HowMuchUnit.Tons, HowMuchUnit.Lots, x => new HowMuch(x.Value * 10, HowMuchUnit.Lots));
+unitConverter.SetConversionFunction<HowMuch>(HowMuchUnit.Tons, HowMuchUnit.Some, x => new HowMuch(x.Value * 20, HowMuchUnit.Some));
+
+var from = new HowMuch(10, HowMuchUnit.Tons);
+var toUnits = new[] { HowMuchUnit.Some, HowMuchUnit.Lots, HowMuchUnit.Tons};
+IQuantity Convert(HowMuchUnit toUnit) => unitConverter.GetConversionFunction<HowMuch>(from.Unit, toUnit)(from);
+
+Console.WriteLine($"Convert 10 tons to:");
+Console.WriteLine(Convert(HowMuchUnit.Some)); // 200 sm
+Console.WriteLine(Convert(HowMuchUnit.Lots)); // 100 lts
+Console.WriteLine(Convert(HowMuchUnit.Tons)); // 10 tns
+```
+
+#### Sample quantity
+
+https://github.com/angularsen/UnitsNet/blob/master/UnitsNet.Tests/CustomQuantities/HowMuchUnit.cs<br />
+https://github.com/angularsen/UnitsNet/blob/master/UnitsNet.Tests/CustomQuantities/HowMuch.cs
+
+```c#
+public enum HowMuchUnit
+{
+	Some,
+	Lots,
+	Tons
+}
+
+public struct HowMuch : IQuantity
+{
+	public HowMuch(double value, HowMuchUnit unit)
+	{
+		Unit = unit;
+		Value = value;
+	}
+
+	Enum IQuantity.Unit => Unit;
+	public HowMuchUnit Unit { get; }
+
+	public double Value { get; }
+
+	#region IQuantity
+
+	private static readonly HowMuch Zero = new HowMuch(0, HowMuchUnit.Some);
+
+	public QuantityType Type => QuantityType.Undefined;
+	public BaseDimensions Dimensions => BaseDimensions.Dimensionless;
+
+	public QuantityInfo QuantityInfo => new QuantityInfo(Type,
+		new UnitInfo[]
+		{
+				new UnitInfo<HowMuchUnit>(HowMuchUnit.Some, BaseUnits.Undefined),
+				new UnitInfo<HowMuchUnit>(HowMuchUnit.Lots, BaseUnits.Undefined),
+				new UnitInfo<HowMuchUnit>(HowMuchUnit.Tons, BaseUnits.Undefined),
+		},
+		HowMuchUnit.Some,
+		Zero,
+		BaseDimensions.Dimensionless);
+
+	public double As(Enum unit) => Convert.ToDouble(unit);
+
+	public double As(UnitSystem unitSystem) => throw new NotImplementedException();
+
+	public IQuantity ToUnit(Enum unit)
+	{
+		if (unit is HowMuchUnit howMuchUnit) return new HowMuch(As(unit), howMuchUnit);
+		throw new ArgumentException("Must be of type HowMuchUnit.", nameof(unit));
+	}
+
+	public IQuantity ToUnit(UnitSystem unitSystem) => throw new NotImplementedException();
+
+	public override string ToString() => $"{Value} {UnitAbbreviationsCache.Default.GetDefaultAbbreviation(Unit)}";
+	public string ToString(string format, IFormatProvider formatProvider) => $"HowMuch ({format}, {formatProvider})";
+	public string ToString(IFormatProvider provider) => $"HowMuch ({provider})";
+	public string ToString(IFormatProvider provider, int significantDigitsAfterRadix) => $"HowMuch ({provider}, {significantDigitsAfterRadix})";
+	public string ToString(IFormatProvider provider, string format, params object[] args) => $"HowMuch ({provider}, {string.Join(", ", args)})";
+
+	#endregion
+}
+```
