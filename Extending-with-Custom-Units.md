@@ -61,7 +61,6 @@ unitConverter.SetConversionFunction<HowMuch>(HowMuchUnit.Tons, HowMuchUnit.Lots,
 unitConverter.SetConversionFunction<HowMuch>(HowMuchUnit.Tons, HowMuchUnit.Some, x => new HowMuch(x.Value * 20, HowMuchUnit.Some));
 
 var from = new HowMuch(10, HowMuchUnit.Tons);
-var toUnits = new[] { HowMuchUnit.Some, HowMuchUnit.Lots, HowMuchUnit.Tons};
 IQuantity Convert(HowMuchUnit toUnit) => unitConverter.GetConversionFunction<HowMuch>(from.Unit, toUnit)(from);
 
 Console.WriteLine($"Convert 10 tons to:");
