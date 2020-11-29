@@ -1,11 +1,16 @@
 Precision of Conversions and Representations
 ============================================
-Units.NET was not designed for high-precision, but rather a tool of convenience and simplicity. As a result, there is usually a small error involved in both representing a value of a unit and converting between units.
+Units.NET was not designed for high-precision, but rather a tool of convenience and simplicity. As a result, there is usually a small error involved in both representing a value of a unit and converting between units. We are open to ideas how to improve this, while still keeping it simple and convenient.
 
-This is a design decision and I am open to improvements, but basically it goes something like this:
+- A base unit is chosen for all quantities
+  - SI base unit is preferred where available, such as `LengthUnit.Meter` and `VolumeUnit.CubicMeter`.
+  - `MassUnit.Gram` was chosen to better support SI prefixes like `kilo`, `mega` etc.
+- The value is typically represented by a `double` value (64-bit)
+  - A few quantities use `decimal` due to having both very large and very small units: [Power](https://github.com/angularsen/UnitsNet/blob/fe6bd2a301e3e5167494718563314566203a58b6/Common/UnitDefinitions/Power.json), [Information](https://github.com/angularsen/UnitsNet/blob/fe6bd2a301e3e5167494718563314566203a58b6/Common/UnitDefinitions/Information.json) and [BitRate](https://github.com/angularsen/UnitsNet/blob/fe6bd2a301e3e5167494718563314566203a58b6/Common/UnitDefinitions/BitRate.json).
+- Conversions go via the base unit.
+  - Centimeter => Meter => Kilometer
+  - As a result, most conversions has a rounding error. The error is larger for units that are way larger or way smaller than the base unit.
+  - A rounding error of `1e-5` is accepted for round-trip conversion of most units in the library. In many use cases this is sufficient, but for others this may not 
+be acceptable.
+  - There is support for [custom conversion functions](https://github.com/angularsen/UnitsNet#convert-between-units-of-custom-quantity) between unit A to unit B, typically to add 3rd party units. This can also be used to improve the precision for specific conversions since it no longer converts via the base unit.
 
-* A base unit is chosen for all classes of units, which is represented by a double value (64-bit).
-* As an example, for length, area and volume these are meters, m² and m³ respectively. I have typically chosen the base SI units where possible.
-* A design decision was made to let all conversions go via the base unit, because that simplified the implementation a great deal.
-* As a result, any conversion and even round-trip conversions (to a different unit and back) do come with an error, and the error is larger for units that are way larger or way smaller than the base unit.
-* In the unit tests I accept an error less than 1E-5 for all units I've added so far. In many usecases this is sufficient, but for some usecases this is either not acceptable or something you just need to be aware of.
