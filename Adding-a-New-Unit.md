@@ -1,5 +1,19 @@
 So you want to add a quantity or unit that is not yet part of Units.NET? 
 
+- [Great, but before you start!](#great--but-before-you-start-)
+- [Requirements](#requirements)
+- [Quick Summary of Steps](#quick-summary-of-steps)
+- [Detailed steps](#detailed-steps)
+  * [1. Add or modify JSON file for a quantity class](#1-add-or-modify-json-file-for-a-quantity-class)
+  * [2. Run generate-code.bat](#2-run-generate-codebat)
+  * [3. Reopen solution to load all new files](#3-reopen-solution-to-load-all-new-files)
+  * [4. Fix generated test stubs to resolve compile errors tests](#4-fix-generated-test-stubs-to-resolve-compile-errors-tests)
+  * [5. Run tests](#5-run-tests)
+  * [6. Create pull request](#6-create-pull-request)
+- [Logarithmic Units](#logarithmic-units)
+- [Code Style](#code-style)
+
+
 ## Great, but before you start!
 
 Sometimes we just have to say no, sorry! 😅 We simply want to avoid bloating the library.
