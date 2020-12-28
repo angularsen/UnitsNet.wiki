@@ -2,30 +2,22 @@ So you want to add a quantity or unit that is not yet part of Units.NET?
 
 ## Great, but before you start!
 
-Sometimes we just have to say no. Sorry! 😅 We simply want to avoid bloating the library.
+Sometimes we just have to say no, sorry! 😅 We simply want to avoid bloating the library.
 
-### A quantity is a good fit
-
-for being added to Units.NET if it:
+### A quantity is a good fit to add, if it
 
 - [x] Is widely used.
 - [x] Has multiple units to convert between (e.g. `Length` has kilometer, feet, nanometer etc.)
-- [x] Can be represented by a `double` numeric value, integer values are not supported.
+- [x] Can be represented by a `double` numeric value, integer values are not well supported and may suffer from precision errors.
+- [x] Is not [dimensionless/unitless](https://en.wikipedia.org/wiki/Dimensionless_quantity) (consider using `Ratio`)
 
-### A unit is a good fit
-
-for being added to an existing quantity in Units.NET if it:
+### A unit is a good fit to add to a quantity, if it
 
 - [x] Is widely used.
-- [x] Can be converted to the other units of the same quantity.
+- [x] Can be converted to other units of the same quantity.
 - [x] The conversion function is well established without ambiguous competing standards.
 
-### Examples of quantities we generally don't favor
-  - 🥝 Exotic quantities and units. If there isn't a wiki page for it and the Google search returns ¯\\_(ツ)_/¯, then it may not be widely used enough to make the cut.
-  - ❓ Unit-less quantities like ratios. Consider using `Ratio` or creating your own type.
-  - 1️⃣ Quantities with only a single unit and no conversions to other quantities. One of the major reasons for adding quantities to this library is the ability to convert between units.
-
-We have made some exceptions to these "rules" for quantities we considered widely used, so [start a discussion with us](https://github.com/angularsen/UnitsNet/issues/new?assignees=&labels=enhancement&template=feature_request.md&title=) and we will figure it out.
+We have made some exceptions to these "rules" so [start a discussion with us](https://github.com/angularsen/UnitsNet/issues/new?assignees=&labels=enhancement&template=feature_request.md&title=) if you still think it belongs in the library.
 
 Ok, enough of that. Let's move on! 😃
 
@@ -34,13 +26,20 @@ In order to build and run tests locally you need to have some tools installed.
 
 * [`.NET Core SDK 2.1+`](https://dotnet.microsoft.com/download) to generate and build code
 
-Optional: 
-- Visual Studio 2017 and [`Windows 10 SDK 10.0.16299.0`](https://developer.microsoft.com/nb-no/windows/downloads/windows-10-sdk) to build [Windows Runtime Component (WRC)](https://docs.microsoft.com/en-us/windows/uwp/winrt-components/creating-windows-runtime-components-in-csharp-and-visual-basic) target. Don't worry, you normally don't need this unless you want to target certain types of UWP apps built with WinJS or C++. The build server will build it for you.
-
 ## Quick Summary of Steps
-Units.NET uses [CodeGen](https://github.com/angularsen/UnitsNet/tree/master/CodeGen), a C# command line app that reads [JSON files with quantity and unit definitions](https://github.com/angularsen/UnitsNet/tree/master/Common/UnitDefinitions) and generates C# code. Adding a unit is a matter of changing a JSON file, running `generate-code.bat` file and specifying the test case value for the new unit. Easy peasy. Below are the detailed steps.
 
-### 1. Add or modify JSON file for unit class
+Units.NET uses [CodeGen](https://github.com/angularsen/UnitsNet/tree/master/CodeGen), a C# command line app that reads [JSON files with quantity and unit definitions](https://github.com/angularsen/UnitsNet/tree/master/Common/UnitDefinitions) and generates C# code.
+
+To add a quantity or a unit:
+
+- Add or change a quantity JSON file.
+- Run `generate-code.bat` file.
+- Specify test values for the new units in the generated test code.
+
+Easy peasy. Below are the detailed steps.
+
+## Detailed steps
+### 1. Add or modify JSON file for a quantity class
   * Place in [Common/UnitDefinitions](https://github.com/angularsen/UnitsNet/tree/master/Common/UnitDefinitions)
   * See [Length.json](https://github.com/angularsen/UnitsNet/tree/master/Common/UnitDefinitions/Length.json) as an example.
 
