@@ -1,18 +1,31 @@
 So you want to add a quantity or unit that is not yet part of Units.NET? 
-Great! Here is how you do it.
 
-## Before you start!
+## Great, but before you start!
 
 Sometimes we just have to say no. Sorry! 😅 We simply want to avoid bloating the library.
 
-To avoid putting in a lot of work just to get rejected, please [Create a feature request](https://github.com/angularsen/UnitsNet/issues/new?assignees=&labels=enhancement&template=feature_request.md&title=) first to describe what you would like to add.
+### A quantity is a good fit
 
-Here are some examples of quantities we generally don't favor in the library:
+for being added to Units.NET if it:
+
+- [x] Is widely used.
+- [x] Has multiple units to convert between (e.g. `Length` has kilometer, feet, nanometer etc.)
+- [x] Can be represented by a `double` numeric value, integer values are not supported.
+
+### A unit is a good fit
+
+for being added to an existing quantity in Units.NET if it:
+
+- [x] Is widely used.
+- [x] Can be converted to the other units of the same quantity.
+- [x] The conversion function is well established without ambiguous competing standards.
+
+### Examples of quantities we generally don't favor
   - 🥝 Exotic quantities and units. If there isn't a wiki page for it and the Google search returns ¯\\_(ツ)_/¯, then it may not be widely used enough to make the cut.
   - ❓ Unit-less quantities like ratios. Consider using `Ratio` or creating your own type.
   - 1️⃣ Quantities with only a single unit and no conversions to other quantities. One of the major reasons for adding quantities to this library is the ability to convert between units.
 
-We have made some exceptions to these "rules" for quantities we considered widely used, so start a discussion with us and we will figure it out.
+We have made some exceptions to these "rules" for quantities we considered widely used, so [start a discussion with us](https://github.com/angularsen/UnitsNet/issues/new?assignees=&labels=enhancement&template=feature_request.md&title=) and we will figure it out.
 
 Ok, enough of that. Let's move on! 😃
 
