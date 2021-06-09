@@ -38,7 +38,7 @@ Ok, enough of that. Let's move on! 😃
 ## Requirements
 In order to build and run tests locally you need to have some tools installed.
 
-* [`.NET Core SDK 2.1+`](https://dotnet.microsoft.com/download) to generate and build code
+* [`.NET 5 SDK`](https://dotnet.microsoft.com/download) to generate and build code
 
 ## Quick Summary of Steps
 
