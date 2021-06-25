@@ -10,7 +10,7 @@ To overcome this, the CodeGen project generates the solution file, project files
 The dependencies are hard coded in the code generator, so in order to update the dependencies you must specify an extra flag.
 
 ```sh
-cd Build
+cd CodeGen
 dotnet run --update-nano-framework-dependencies
 ```
 
