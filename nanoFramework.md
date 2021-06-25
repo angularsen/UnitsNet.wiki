@@ -13,3 +13,5 @@ The dependencies are hard coded in the code generator, so in order to update the
 cd Build
 dotnet run --update-nano-framework-dependencies
 ```
+
+As of this writing, `mscorlib` and `System.Math` are the two nuget dependencies to update.
