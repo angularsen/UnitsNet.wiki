@@ -1,9 +1,11 @@
 # <a name="serialization"></a>Serialization
 
-The currently supported methods of serialization:
-* [UnitsNet.Serialization.JsonNet](https://www.nuget.org/packages/UnitsNet.Serialization.JsonNet) with Json.NET (Newtonsoft)
-* [DataContractSerializer](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.serialization.datacontractserializer) XML
-* [DataContractJsonSerializer](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.serialization.json.datacontractjsonserializer) JSON (not recommended)
+- [UnitsNet.Serialization.JsonNet with Json.NET (Newtonsoft)](#unitsnetserializationjsonnet-with-jsonnet-newtonsoft)
+- [DataContractSerializer for XML](#datacontractserializer-for-xml)
+- [DataContractJsonSerializer for JSON (not recommended)](#datacontractjsonserializer-for-json-not-recommended)
+- [System.Text.Json (not yet implemented)](#systemtextjson-not-yet-implemented)
+- [Protobuf and other `[DataContract]` serializers (TODO)](#protobuf-and-other-datacontract-compatible-serializers)
+- [Backwards compatibility](#backwards-compatibility)
 
 ## UnitsNet.Serialization.JsonNet with Json.NET (Newtonsoft)
 
