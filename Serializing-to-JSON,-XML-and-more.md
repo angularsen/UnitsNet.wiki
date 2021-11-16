@@ -93,7 +93,9 @@ Schema:
 
 ## System.Text.Json (not yet implemented)
 
-See #905, #966.
+See
+- [WIP: Add serialization support for System.Text.Json #905](https://github.com/angularsen/UnitsNet/pull/905)
+- [Add serialization support for System.Text.Json (Attempt #2) #966](https://github.com/angularsen/UnitsNet/pull/966)
 
 ## Protobuf and other `[DataContract]` compatible serializers
 
