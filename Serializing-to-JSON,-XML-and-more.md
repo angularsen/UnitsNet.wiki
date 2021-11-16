@@ -78,7 +78,9 @@ new Foo { Quantity = new Information(1.20m, InformationUnit.Exabyte) };
 
 For JSON, we recommend [UnitsNet.Serialization.JsonNet](https://www.nuget.org/packages/UnitsNet.Serialization.JsonNet) with Json.NET (Newtonsoft) instead.
 
-[DataContractJsonSerializer](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.serialization.json.datacontractjsonserializer) is not recommended, because the enum value is serialized as integer and this value is not stable.
+All quantities and the `IQuantity` interface have `[DataContract]` annotations and can be serialized by the built-in JSON [DataContractJsonSerializer](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.serialization.json.datacontractjsonserializer). 
+
+It is not recommended, because the enum value is serialized as integer and this value is not stable.
 
 Schema:
 ```json
