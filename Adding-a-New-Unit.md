@@ -58,7 +58,7 @@ Easy peasy. Below are the detailed steps.
   * See [Length.json](https://github.com/angularsen/UnitsNet/tree/master/Common/UnitDefinitions/Length.json) as an example.
 
 #### Conversion function conventions
-* Multiply for `FromBaseToUnit` and divide for `FromUnitToBase`, so that `Length.Centimeter` is defined as `"FromBaseToUnit": "x*100"` and `"FromUnitToBase": "x/100"` where base unit is `Meter`
+* If the conversion is a simple `*` or `/` operation, then prefer `*` in `FromBaseToUnit` and `/` in `FromUnitToBase`. As an example, `Length.Centimeter` is defined as `"FromBaseToUnit": "x * 100"` and `"FromUnitToBase": "x / 100"`, instead of `x / 0.001` and `x * 0.001`.
 * Prefer `1e3` and `1e-5` notation instead of `1000` and `0.00001`
 * Prefer a constant if the conversion factor is finite and well known (`Inch FromUnitToBase: x*2.54e-2`)
 * Prefer a calculation if the conversion factor is infinite (`PrinterPoint FromUnitToBase: (x/72.27)*2.54e-2`). If the calculation is not available, specify the most precise constant you can. `double` numeric type can represent [15-17 significant decimal digits](https://en.wikipedia.org/wiki/Double-precision_floating-point_format#IEEE_754_double-precision_binary_floating-point_format:_binary64)
