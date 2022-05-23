@@ -127,7 +127,7 @@ Make sure all the tests pass.
 Either run [build.bat](https://github.com/angularsen/UnitsNet/blob/master/build.bat) or run the tests from within Visual Studio with ReSharper or the built-in test runner.
 
 ### 6. Create pull request
-Please see [GitHub: Creating a pull request](https://help.github.com/articles/creating-a-pull-request/). If you still have any questions, please ask on our [Gitter chat](https://gitter.im/UnitsNet/Lobby) or [create an issue](https://github.com/angularsen/UnitsNet/issues/new/choose).
+Please see [GitHub: Creating a pull request](https://help.github.com/articles/creating-a-pull-request/). If you still have any questions, you can reach out in [Discussion](https://github.com/angularsen/UnitsNet/discussions).
 
 ## Logarithmic Units ##
 Units.NET supports logarithmic units by adding `Logarithmic` and `LogarithmicScalingFactor` (optional) properties. 
