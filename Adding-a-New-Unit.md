@@ -129,6 +129,41 @@ Either run [build.bat](https://github.com/angularsen/UnitsNet/blob/master/build.
 ### 6. Create pull request
 Please see [GitHub: Creating a pull request](https://help.github.com/articles/creating-a-pull-request/). If you still have any questions, you can reach out in [Discussion](https://github.com/angularsen/UnitsNet/discussions).
 
+There are many ways to do this, here is one way:
+- Click the Fork button to get a copy of this repo on https://github.com/your_user/UnitsNet
+- Go to your fork and clone it to a directory on your PC (see instructions in the **Code button**)
+- Create a branch, f.ex. `add-somenewunit`
+- Do your work, including generating code, commit and push to your fork where you have full write-access
+- Visit your fork on github.com with a browser, then create a pull request from your branch to the angularsen/UnitsNet repo.
+
+For one-offs, this is enough.
+If you need to create multiple pull requests based on the latest `master` branch, or simply keep your fork's branches up to date with the main repo's `master` branch, then you need to add the angularsen/UnitsNet repo as a remote to your git clone and fetch it.
+
+```sh
+# Add main repo as a remote named 'angularsen'
+git add remote angularsen https://github.com/angularsen/UnitsNet
+
+# Fetch branches/tags from all your remotes
+git fetch
+
+# Create and checkout new branch based on latest master
+git checkout -b add-another-unit angularsen/master 
+
+# With multiple remotes, you need to tell it what remote a branch should push/pull to, assuming 'origin' is your fork.
+git branch --set-upstream-to=origin/add-another-unit
+
+# Do your work, stage changes, commit and push to your fork.
+git add -A
+git commit -m "My commit message"
+git push
+
+# If you need to keep your branch up to date, merge in angularsen's master branch to the current branch you are on. Also push this to your fork.
+git merge angularsen/master
+git push
+
+# Then visit your fork at https://github.com/your_user/UnitsNet to create a pull request.
+```
+
 ## Logarithmic Units ##
 Units.NET supports logarithmic units by adding `Logarithmic` and `LogarithmicScalingFactor` (optional) properties. 
 
