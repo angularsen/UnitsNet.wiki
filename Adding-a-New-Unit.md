@@ -56,6 +56,7 @@ Easy peasy. Below are the detailed steps.
 ### 1. Add or modify JSON file for a quantity class
   * Place in [Common/UnitDefinitions](https://github.com/angularsen/UnitsNet/tree/master/Common/UnitDefinitions)
   * See [Length.json](https://github.com/angularsen/UnitsNet/tree/master/Common/UnitDefinitions/Length.json) as an example.
+  * Use reliable references, such as [UN/ECE Recommendation No. 21](https://unece.org/fileadmin/DAM/cefact/recommendations/rec20/rec20_rev3_Annex2e.pdf), Google, Wolfram Alpha or online converters.
 
 #### Conversion function conventions
 * If the conversion is a simple `*` or `/` operation, then prefer `*` in `FromBaseToUnit` and `/` in `FromUnitToBase`. As an example, `Length.Centimeter` is defined as `"FromBaseToUnit": "{x} * 100"` and `"FromUnitToBase": "{x} / 100"`, instead of `{x} / 0.001` and `{x} * 0.001`.
