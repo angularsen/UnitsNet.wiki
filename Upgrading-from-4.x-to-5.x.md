@@ -1,7 +1,5 @@
 ⚠️ v5 is still in alpha to finalize some last few minor breaking changes, but it is functional, stable and ready to use.
 
-See [v5 Release · Pull Request #982](https://github.com/angularsen/UnitsNet/pull/982).
-
 Most of the removed code was marked as obsolete for a long time in v4 before removed in v5 with details on what to replace the usage with.
 
 ## 💥 Breaking changes
