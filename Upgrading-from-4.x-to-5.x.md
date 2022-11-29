@@ -20,8 +20,8 @@ Most of the removed code was marked as obsolete for a long time in v4 before rem
 1. json: Remove UnitsNetJsonConverter. **Fix: Use UnitsNetIQuantityJsonConverter or AbbreviatedUnitsConverter.**
 
 ## ✨ New
-1. QuantityValue: Implement IEquality, IComparable, IFormattable
-1. QuantityValue: 16 bytes instead of 40 bytes (#1084)
+1. `QuantityValue`: Implement IEquality, IComparable, IFormattable
+1. `QuantityValue`: 16 bytes instead of 40 bytes (#1084)
 1. Add `[DataContract]` annotations (#972)
 
 ## 📝 JSON unit definition schema changes
