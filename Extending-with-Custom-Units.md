@@ -2,8 +2,31 @@ This article is for when you want to add your own custom units and quantities in
 
 If you are looking to add new quantities or units to the `UnitsNet` nuget, please see https://github.com/angularsen/UnitsNet/wiki/Adding-a-New-Unit.
 
-Units.NET structure
----
+## Why add a custom unit?
+
+Good question. 
+
+In its current state, the support for custom quantities and units is limited and provides limited integration with the existing units and code.
+We consider it exploratory, to see what is possible, and we welcome ideas on how it can be improved.
+
+### Key benefits
+
+- Reuse functionality that operates on `IQuantity`
+  - Dynamically convert to unit with `.As(Enum)`
+  - `UnitMath` with min, max, sum, average etc.
+  - .NET generic math support, currently sum and average.
+- Reuse `UnitConverter` to dynamically convert between units by their enum values
+  - Also allows you to dynamically convert between your custom units and the built-in units, such as `CustomLengthUnit.ElbowToThumb` to `LengthUnit.Meter`.
+- Reuse `QuantityParser` and `UnitParser` to parse quantity strings like "5 cm" and "cm" for your own quantities and units
+
+### What could be better
+- Source generators via nuget, if possible #902 
+- String-based lookup instead of enum-based, blocks #1181 
+
+Got more ideas? Create a discussion or issue.
+
+## Units.NET structure
+
 Units.NET roughly consists of these parts:
 * Quantities like `Length` and `Force`
 * Unit enum values like `LengthUnit.Meter` and `ForceUnit.Newton`
