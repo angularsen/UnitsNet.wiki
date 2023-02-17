@@ -1,12 +1,13 @@
-Initial support for the new .NET 7 generic math and `INumber` interfaces was introduced in #1164.
-We wanted to see what works and what doesn't for Units.NET, so we added some experimental support by implementing some of the generic math interfaces.
-
+Generic math was introduced in .NET 7.<br>
 https://learn.microsoft.com/en-us/dotnet/standard/generics/math
 
-- [What can you do](#what-can-you-do)
-- [Some quirks](#some-quirks)
+We wanted to see what works and what doesn't for Units.NET, so we added some experimental support for the generic math interfaces in<br>
+[Generic math for UnitsNet in .NET 7 · Pull Request #1164](https://github.com/angularsen/UnitsNet/pull/1164).
+
+- [What can you do (Sum, Average)](#what-can-you-do)
+- [Some quirks so far](#some-quirks-so-far)
   * [INumber.Min/Max not well defined](#inumberminmax-not-well-defined)
-  * [IAdditiveIdentity (Zero) not intuitive for all quantities](#iadditiveidentity-zero-not-intuitive-for-all-quantities)
+  * [IAdditiveIdentity (Zero) not intuitive for quantities like Temperature](#iadditiveidentity-zero-not-intuitive-for-quantities-like-temperature)
 
 
 ## What can you do
@@ -62,14 +63,14 @@ https://github.com/angularsen/UnitsNet/blob/master/UnitsNet/GenericMath/GenericM
     }
 ```
 
-## Some quirks
+## Some quirks so far
 
 ### [INumber](https://learn.microsoft.com/en-us/dotnet/api/system.numerics.inumber-1).Min/Max not well defined
 
 UnitsNet does not provide Min/Max values for quantities, since you quickly run into overflow exceptions when converting to other units.
 Also the Min/Max could change when introducing bigger/smaller units.
 
-### IAdditiveIdentity (Zero) not intuitive for all quantities
+### IAdditiveIdentity (Zero) not intuitive for quantities like Temperature
 
 Temperature has its own quirks with arithmetic in general. 
 
