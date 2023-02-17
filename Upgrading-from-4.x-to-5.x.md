@@ -1,5 +1,3 @@
-⚠️ v5 is still in alpha to finalize some last few minor breaking changes, but it is functional, stable and ready to use.
-
 Most of the removed code was marked as obsolete for a long time in v4 before removed in v5 with details on what to replace the usage with.
 
 ## 💥 Breaking changes
