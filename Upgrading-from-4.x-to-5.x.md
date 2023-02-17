@@ -4,13 +4,13 @@ Most of the removed code was marked as obsolete for a long time in v4 before rem
 1. Localization is based on `CultureInfo.CurrentCulture` instead of `CurrentUICulture` (#795, #986)
 1. `IQuantity` returns `QuantityValue` instead of `double` (#1074)
 1. Decimal based quantities return `decimal` instead of `double` (`Power`, `BitRate` and `Information`) (#1074)
+1. Equality changed to strict equality so BOTH unit and value must match exactly. 100 cm != 1 m. [Read more on why.](https://github.com/angularsen/UnitsNet/issues/1193#issuecomment-1424843242). **Fix: Use Equals() method overloads specifying an error tolerance.**
 
 ## 🔥 Removed 
 1. Remove targets: net40, net47, Windows Runtime Component. **Fix: Use netstandard2.0.**
 1. Remove `Undefined` enum value for all unit enum types. **Fix: Use `null`.**
 1. Remove `QuantityType` enum. **Fix: Use strings.**
 1. Remove `IQuantity.Units` and `.UnitNames`. **Fix: Use QuantityInfo.**
-1. Remove `IEquatable<T>` and equality operators/methods. **Fix: See TODO below.**
 1. Remove `GlobalConfiguration`. **Fix: Change CultureInfo.CurrentCulture.**
 1. Remove `Molarity` ctor and operator overloads. **Fix: Use MassConcentration.FromMolarity(), ToMolarity().**
 1. Remove `MinValue`, `MaxValue` per quantity due to ambiguity. **Fix: Define your own min/max quantity values.**
@@ -25,7 +25,3 @@ Most of the removed code was marked as obsolete for a long time in v4 before rem
 ## 📝 JSON unit definition schema changes
 Rename `BaseType` to `ValueType`, for values "double" and "decimal".
 Rename `XmlDoc` to `XmlDocSummary`.
-
-## TODO
-Add back `IEquatable<T>`, but implement as strict equality with tuple of quantity name + unit + value.
-https://github.com/angularsen/UnitsNet/issues/1017#issuecomment-1028401955
