@@ -4,7 +4,7 @@ Most of the removed code was marked as obsolete for a long time in v4 before rem
 1. Localization is based on `CultureInfo.CurrentCulture` instead of `CurrentUICulture` (#795, #986)
 1. `IQuantity` returns `QuantityValue` instead of `double` (#1074)
 1. Decimal based quantities return `decimal` instead of `double` (`Power`, `BitRate` and `Information`) (#1074)
-1. Equality changed to strict equality so BOTH unit and value must match exactly. 100 cm != 1 m. [Read more on why.](https://github.com/angularsen/UnitsNet/issues/1193#issuecomment-1424843242). **Fix: Use Equals() method overloads specifying an error tolerance.**
+1. Equality changed to strict equality so BOTH unit and value must match exactly. 100 cm != 1 m. [Read more on why.](https://github.com/angularsen/UnitsNet/issues/1193#issuecomment-1424843242) **Fix: Use `Equals(other, tolerance, comparisonType)`.**
 
 ## 🔥 Removed 
 1. Remove targets: net40, net47, Windows Runtime Component. **Fix: Use netstandard2.0.**
