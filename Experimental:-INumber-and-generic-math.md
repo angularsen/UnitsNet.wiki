@@ -5,8 +5,8 @@ https://learn.microsoft.com/en-us/dotnet/standard/generics/math
 
 - [What can you do](#what-can-you-do)
 - [Some quirks](#some-quirks)
-  * [INumber.Min/Max not well defined](#-inumber--https---learnmicrosoftcom-en-us-dotnet-api-systemnumericsinumber-1-min-max-not-well-defined)
-  * [IAdditiveIdentity (Zero) not intuitive for all quantities](#iadditiveidentity--zero--not-intuitive-for-all-quantities)
+  * [INumber.Min/Max not well defined](#inumberminmax-not-well-defined)
+  * [IAdditiveIdentity (Zero) not intuitive for all quantities](#iadditiveidentity-zero-not-intuitive-for-all-quantities)
 
 
 ## What can you do
