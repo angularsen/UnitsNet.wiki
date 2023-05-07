@@ -49,7 +49,7 @@ Units.NET roughly consists of these parts:
 * Unit enum values like `LengthUnit.Meter` and `ForceUnit.Newton`
 * `UnitAbbreviationsCache`, `UnitParser`, `QuantityParser` and `UnitConverter` for parsing and converting quantities and units
 * JSON files for defining units, conversion functions and abbreviations
-* CodeGen.exe to generate C# code based on JSON files
+* `CodeGen` console app to generate C# code based on JSON files
 
 ### Example: Custom quantity `HowMuch` with units `HowMuchUnit`
 
