@@ -1,8 +1,25 @@
-This article is for when you want to add your own custom units and quantities in your code, to represent as `IQuantity` and to reuse Units.NET for parsing and converting between units.
+This article is for when you want to add your own custom quantities and units at runtime, not included in the UnitsNet nuget.
 
-If you are looking to add new quantities or units to the `UnitsNet` nuget, please see https://github.com/angularsen/UnitsNet/wiki/Adding-a-New-Unit.
+To add new quantities or units to the `UnitsNet` nuget, please see https://github.com/angularsen/UnitsNet/wiki/Adding-a-New-Unit.
 
-## Why add a custom unit?
+## ⚠️ Disclaimer: This is highly experimental and incomplete
+
+You miss out on the statically generated code for members like `Length.FromMeters(1)` and `myLength.Meters`.<br>
+Conversion methods like `myLength.As()` and `myLength.ToUnit()` currently only supports enums like `LengthUnit`, so you can't extend those either.
+
+## Can I add a custom unit to an existing quantity in UnitsNet?
+
+Currently, no.
+
+You can only add new custom quantities with their own units and you can only add it at runtime. No code generation. 
+
+See [example quantity `HowMuch` below](#example-custom-quantity-howmuch-with-units-howmuchunit).
+
+Since UnitsNet is so statically typed, your options are limited to:
+1. Submit a pull request to [add a new unit](https://github.com/angularsen/UnitsNet/wiki/Adding-a-New-Unit) to the UnitsNet nuget
+2. Build your own custom version of UnitsNet
+
+## Why add a custom quantity?
 
 Good question. 
 
@@ -21,7 +38,7 @@ We consider it exploratory, to see what is possible, and we welcome ideas on how
 
 ### What could be better
 - Source generators via nuget, if possible #902 
-- String-based lookup instead of enum-based, blocks #1181 
+- String-based lookup instead of enum-based for quantity instance methods like `As()` and `ToUnit()`, blocks #1181 
 
 Got more ideas? Create a discussion or issue.
 
