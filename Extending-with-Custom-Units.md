@@ -5,7 +5,7 @@ To add new quantities or units to the `UnitsNet` nuget, please see https://githu
 ## ⚠️ Disclaimer: This is highly experimental and incomplete
 
 You miss out on the statically generated code for members like `Length.FromMeters(1)` and `myLength.Meters`.<br>
-Conversion methods like `myLength.As()` and `myLength.ToUnit()` currently only support their respective unit enums like `LengthUnit`.
+Conversion methods like `myLength.As()` and `myLength.ToUnit()` currently only support their respective unit enums, in this case `LengthUnit`.
 
 ## Can I add a custom unit to an existing quantity in UnitsNet?
 
