@@ -37,8 +37,8 @@ We consider it exploratory, to see what is possible, and we welcome ideas on how
 - Reuse `QuantityParser` and `UnitParser` to parse quantity strings like "5 cm" and "cm" for your own quantities and units
 
 ### What could be better
-- Source generators via nuget, if possible #902 
-- String-based lookup instead of enum-based for quantity instance methods like `As()` and `ToUnit()`, blocks #1181 
+- Source generators via nuget, if possible [#902](https://github.com/angularsen/UnitsNet/issues/902)
+- String-based lookup instead of enum-based for quantity instance methods like `As()` and `ToUnit()`, blocks [#1181](https://github.com/angularsen/UnitsNet/pull/1181) 
 
 Got more ideas? Create a discussion or issue.
 
