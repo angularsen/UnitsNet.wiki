@@ -28,7 +28,13 @@ QuantityDto dto = new(
     QuantityName: q.QuantityInfo.Name,
     UnitName: q.Unit.ToString());
 
-// Serialize to JSON.
+/* Serialize to JSON:
+{
+    "Value": 5,
+    "QuantityName": "Length",
+    "UnitName": "Centimeter"
+}
+*/
 var json = System.Text.Json.JsonSerializer.Serialize(dto);
 
 // Deserialize from JSON.
