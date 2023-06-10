@@ -1,11 +1,49 @@
 # <a name="serialization"></a>Serialization
 
-- [UnitsNet.Serialization.JsonNet with Json.NET (Newtonsoft)](#unitsnetserializationjsonnet-with-jsonnet-newtonsoft)
-- [DataContractSerializer for XML](#datacontractserializer-for-xml)
-- [DataContractJsonSerializer for JSON (not recommended)](#datacontractjsonserializer-for-json-not-recommended)
-- [System.Text.Json (not yet implemented)](#systemtextjson-not-yet-implemented)
-- [Protobuf and other `[DataContract]` serializers (TODO)](#protobuf-and-other-datacontract-compatible-serializers)
-- [Backwards compatibility](#backwards-compatibility)
+* [(Recommended) Map to your own custom DTO types](#-recommended-map-to-your-own-custom-dto-types)
+* [UnitsNet.Serialization.JsonNet with Json.NET (Newtonsoft)](#unitsnetserializationjsonnet-with-jsonnet-newtonsoft)
+* [DataContractSerializer for XML](#datacontractserializer-for-xml)
+* [DataContractJsonSerializer for JSON (not recommended)](#datacontractjsonserializer-for-json-not-recommended)
+* [System.Text.Json (not yet implemented)](#systemtextjson-not-yet-implemented)
+* [Protobuf and other `[DataContract]` compatible serializers](#protobuf-and-other-datacontract-compatible-serializers)
+* [Backwards compatibility](#backwards-compatibility)
+
+## (Recommended) Map to your own custom DTO types
+
+The recommended approach is to create your own data transfer object types (DTO) and map to/from `IQuantity`.<br>
+This way you are in full control of the shape of your JSON, XML, etc. and also any breaking changes or deprecations to UnitsNet.
+
+It could be solved like this, storing the value, quantity name and unit name:
+
+```c#
+// Your custom DTO type for quantities.
+public record QuantityDto(double Value, string QuantityName, string UnitName);
+
+// The original quantity.
+IQuantity q = Length.FromCentimeters(5);
+
+// Map to your custom DTO type.
+QuantityDto dto = new(
+    Value: (double)q.Value,
+    QuantityName: q.QuantityInfo.Name,
+    UnitName: q.Unit.ToString());
+
+// Serialize to JSON.
+var json = System.Text.Json.JsonSerializer.Serialize(dto);
+
+// Deserialize from JSON.
+QuantityDto deserialized = System.Text.Json.JsonSerializer.Deserialize<QuantityDto>(json)!;
+
+// Map back to IQuantity.
+if (Quantity.TryFrom(deserialized.Value, deserialized.QuantityName, deserialized.UnitName, out IQuantity? deserializedQuantity))
+{
+    // Take your quantity and run with it.
+}
+```
+
+Alternatively, you can choose to use our custom serializers to map to/from `IQuantity` to JSON, XML etc.<br>
+We strive to avoid breaking changes, but we can't guarantee it.
+
 
 ## UnitsNet.Serialization.JsonNet with Json.NET (Newtonsoft)
 
