@@ -35,7 +35,7 @@ QuantityDto dto = new(
     "UnitName": "Centimeter"
 }
 */
-var json = System.Text.Json.JsonSerializer.Serialize(dto);
+string json = System.Text.Json.JsonSerializer.Serialize(dto);
 
 // Deserialize from JSON.
 QuantityDto deserialized = System.Text.Json.JsonSerializer.Deserialize<QuantityDto>(json)!;
