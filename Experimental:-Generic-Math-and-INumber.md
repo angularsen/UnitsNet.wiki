@@ -4,10 +4,20 @@ https://learn.microsoft.com/en-us/dotnet/standard/generics/math
 We wanted to see what works and what doesn't for Units.NET, so we added some experimental support for the generic math interfaces in<br>
 [Generic math for UnitsNet in .NET 7 · Pull Request #1164](https://github.com/angularsen/UnitsNet/pull/1164).
 
-- [What can you do (Sum, Average)](#what-can-you-do)
+Today, 3 quantities (`Information, BitRate, Power`) use `decimal`, all other 120+ quantities use `double`.
+With generics, the consumer would be able to choose the numeric type, including new types like `float`.
+
+## Content
+# Table of contents
+
+- [Content](#content)
+- [What can you do](#what-can-you-do)
 - [Some quirks so far](#some-quirks-so-far)
-  * [INumber.Min/Max not well defined](#inumberminmax-not-well-defined)
-  * [IAdditiveIdentity (Zero) not intuitive for quantities like Temperature](#iadditiveidentity-zero-not-intuitive-for-quantities-like-temperature)
+  - [INumber.Min/Max not well defined](#inumberminmax-not-well-defined)
+  - [IAdditiveIdentity (Zero) not intuitive for quantities like Temperature](#iadditiveidentity-zero-not-intuitive-for-quantities-like-temperature)
+  - [Could not implement generic Average()](#could-not-implement-generic-average)
+  - [Quantities are not numbers, they are numbers + units](#quantities-are-not-numbers-they-are-numbers--units)
+- [Decisions and challenges](#decisions-and-challenges)
 
 
 ## What can you do
@@ -65,7 +75,9 @@ https://github.com/angularsen/UnitsNet/blob/master/UnitsNet/GenericMath/GenericM
 
 ## Some quirks so far
 
-### [INumber](https://learn.microsoft.com/en-us/dotnet/api/system.numerics.inumber-1).Min/Max not well defined
+### INumber.Min/Max not well defined
+
+[INumber](https://learn.microsoft.com/en-us/dotnet/api/system.numerics.inumber-1)
 
 UnitsNet does not provide Min/Max values for quantities, since you quickly run into overflow exceptions when converting to other units.
 Also the Min/Max could change when introducing bigger/smaller units.
@@ -80,3 +92,21 @@ So for example 20 °C + 5 °C is ambiguous.
 It could mean 25 °C, or it could mean 293.15 K + 278.15 K. 
 
 This made it hard to implement [IAdditiveIdentity](https://learn.microsoft.com/en-us/dotnet/api/system.numerics.iadditiveidentity-2) in a way that is intuitive, which is essential to arithmetic like `Average()`.
+
+We previously introduced `TemperatureDelta` to make arithmetic more clear, but this is not compatible with generic math.
+
+### Could not implement generic Average()
+
+[I was not able](https://github.com/angularsen/UnitsNet/pull/1164#issuecomment-1366726144) to create a truly generic `Average()` for both `double` and `decimal`, the compiler would complain about ambiguity, so I wound up with `DecimalGenericMathExtensions.Average<T>`. It doesn't mean it can't be done, but I could not figure it out.
+
+### Quantities are not numbers, they are numbers + units
+
+We can't implement `INumber<>`, but we can implement some individual generic math interfaces like `IAdditionOperators`, `IMultiplyOperators`, `IAdditiveIdentity`.
+
+Units can trip up things like `Average()` using `IAdditiveIdentity` as the starting value, which typically maps to `Length.Zero`. Since addition picks the left hand side unit, the addition argument order must be so that the accumulated value is on the right hand side, to avoid getting the base unit instead of the first item's unit.
+
+## Decisions and challenges
+1. Can we avoid having to specify the numeric type `Length<double>` everywhere? 
+    1. We could have a default `Length` and a generic `Length<T>`, where the default was like today with `double` for all or most quantities. Due to `struct` not supporting inheritance, we would have to create twice as many quantities as today.
+    1. If changed from `struct` to `class`, we could create derived types in different namespaces, like `UnitsNet.Double.Length` and `UnitsNet.Decimal.Length` deriving from `Length<T>`.
+
