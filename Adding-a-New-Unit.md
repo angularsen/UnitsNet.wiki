@@ -65,11 +65,13 @@ Easy peasy. Below are the detailed steps.
 * Prefer a calculation if the conversion factor is infinite (`PrinterPoint FromUnitToBase: ({x} / 72.27) * 2.54e-2`). If the calculation is not available, specify the most precise constant you can. `double` numeric type can represent [15-17 significant decimal digits](https://en.wikipedia.org/wiki/Double-precision_floating-point_format#IEEE_754_double-precision_binary_floating-point_format:_binary64)
 
 #### Abbreviation naming conventions
-* Prefer the most widely used abbreviation in the domain, but try to adapt to our conventions
+
+Prefer the most widely used abbreviation in the domain, but try to adapt to our conventions.
+
 * Use superscript (`cm²`, `m³`) instead of `cm^2`, `m^3`
 * Use `∆` for delta (not `▲`)
 * Use `·` for products (`N·m` instead of `Nm`, `N*m` or `N.m`)
-* Prefer `/` over `⁻¹`, such as `km/h` and `J/(mol·K)`
+* Use `/` over `⁻¹`, such as `km/h` and `J/(mol·K)`
 * Use `h` for hours, `min` for minutes and `s` for seconds (`m` is ambiguous with meters)
 * Use suffixes to distinguish variants of similar units, such as `gal (U.S.)` vs `gal (imp.)` for gallons
   * `(U.S.)` for United States
