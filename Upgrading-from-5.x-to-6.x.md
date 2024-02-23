@@ -35,8 +35,13 @@ If there is sufficient demand for supporting any number type `float`, `decimal` 
 	- `Speed.MetersPerMinute`
 - Moved 29 operator overloads for multiply or division to another type ([details](https://github.com/angularsen/UnitsNet/pull/1329#discussion_r1451794868)), e.g. `Energy op_Multiply(Duration, Power)` moved from `Power` to `Duration` #1329
 
+#### Source incompatible
+
+None.
+
 #### Behavioral change
 
+None.
 
 #### Description of different kinds of incompatible changes
 https://learn.microsoft.com/en-us/dotnet/core/compatibility/8.0
