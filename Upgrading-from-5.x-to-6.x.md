@@ -1,21 +1,21 @@
 v6 is still being developed, so this page is not yet complete.
 See https://github.com/angularsen/UnitsNet/issues/1200 for details.
 
-Removed code is typically marked as obsolete in the previous version with details on what to replace the usage with.
+Before upgrading to a new major version, first upgrade to the latest minor version and follow instructions on any build warnings by code marked as obsolete. This can make it easier to migrate.
 
-The biggest change is removing support for `decimal` quantities, affecting `Power`, `Information`, `BitRate` now converted from `decimal` to `double` and the `double`+`decimal` value holder type `QuantityValue` is replaced by `double`.
+## Summary of changes in v6
+The biggest change is removing support for `decimal` quantities and converting `Power`, `Information`, `BitRate` from `decimal` to `double`.
+The value holder type `QuantityValue` is replaced by `double`.
 
-The motivation for this is to reduce a ton of complexity in the code base. Decimal was initially added for precision issues since fixed by storing both value and unit. Only `Information` still had any real benefit from `decimal`, to better represent `Bit` as an integer type and avoid rounding errors. 
+The motivation was to remove a lot of complexity in the code base. Decimal was initially added for precision issues since fixed by storing both value and unit. Only `Information` still had any real benefit from `decimal`, to better represent `Bit` as an integer type and avoid rounding errors. 
 
 If there is still enough demand for representing bits as an integer or avoiding rounding errors in `Information` and other quantities, then we can approach that in a simpler way like `TimeSpan.Ticks` vs `TimeSpan.TotalSeconds`. 
 
-If there is sufficient demand for supporting any number type `float`, `decimal` or even `Half`, then a more holistic approach is required using generics, which brings its own challenges.
+If there is sufficient demand for supporting any number type like `float`, `decimal` or even `Half`, then a more holistic approach is required using generics, which brings its own challenges.
 
 
 ## ✨ New
 - Allow `NaN`, `Inf` values for quantities with `double` value type #1289
-
-## 📝 JSON unit definition schema changes
 
 ## 💥 Breaking changes
 #### Binary incompatible
@@ -43,6 +43,7 @@ None.
 
 None.
 
+
 #### Description of different kinds of incompatible changes
 https://learn.microsoft.com/en-us/dotnet/core/compatibility/8.0
 
@@ -52,3 +53,6 @@ https://learn.microsoft.com/en-us/dotnet/core/compatibility/8.0
 > 
 > Behavioral change - Existing code and binaries may behave differently at run time. If the new behavior is undesirable, existing code would need to be updated and recompiled.
 
+## 📝 JSON unit definition schema changes
+
+- Removed `"ValueType": "decimal"` used for `decimal` quantities
