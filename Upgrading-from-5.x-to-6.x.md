@@ -12,11 +12,16 @@ If there is still enough demand for representing bits as an integer or avoiding 
 If there is sufficient demand for supporting any number type `float`, `decimal` or even `Half`, then a more holistic approach is required using generics, which brings its own challenges.
 
 
+## ✨ New
+- Allow `NaN`, `Inf` values for quantities with `double` value type #1289
+
+## 📝 JSON unit definition schema changes
+
 ## 💥 Breaking changes
 #### Binary incompatible
-- Remove `decimal` support in quantities #1359
-- Convert quantities `Power`, `Information`, `BitRate` from `decimal` to `double` #1195, #1353
-- Remove `QuantityValue`, replaced with `double`
+- Remove `decimal` support in quantities #1359, everything is now `double`
+    - Convert quantities `Power`, `Information`, `BitRate` from `decimal` to `double` #1195, #1353
+    - Remove `QuantityValue`, replaced with `double`
 - Remove `TValueType` from interfaces
 	- Remove `IQuantity<TUnitType, out TValueType>`
 	- Remove `IValueQuantity<out TValueType>`
@@ -31,7 +36,7 @@ If there is sufficient demand for supporting any number type `float`, `decimal` 
 - Moved 29 operator overloads for multiply or division to another type ([details](https://github.com/angularsen/UnitsNet/pull/1329#discussion_r1451794868)), e.g. `Energy op_Multiply(Duration, Power)` moved from `Power` to `Duration` #1329
 
 #### Behavioral change
-- Allow `NaN`, `Inf` values for quantities with `double` value type #1289
+
 
 #### Description of different kinds of incompatible changes
 https://learn.microsoft.com/en-us/dotnet/core/compatibility/8.0
@@ -42,8 +47,3 @@ https://learn.microsoft.com/en-us/dotnet/core/compatibility/8.0
 > 
 > Behavioral change - Existing code and binaries may behave differently at run time. If the new behavior is undesirable, existing code would need to be updated and recompiled.
 
-## ✨ New
-
-## 🔥 Removed 
-
-## 📝 JSON unit definition schema changes
