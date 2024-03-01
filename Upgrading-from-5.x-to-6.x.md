@@ -27,6 +27,9 @@ If there is sufficient demand for supporting any number type like `float`, `deci
 	- Remove `IValueQuantity<out TValueType>`
     - Change `IQuantity<TSelf, TUnitType, out TValueType>` to `IQuantity<TSelf, TUnitType>`
     - Change `IArithmeticQuantity<TSelf, TUnitType, TValueType>` to `IArithmeticQuantity<TSelf, TUnitType>`
+- Remove obsolete units #1372
+    - `CoefficientOfThermalExpansion.InverseKelvin`, `InverseDegreeCelsius`, `InverseDegreeFahrenheit`
+    - `HeatTransferCoefficient.BtuPerSquareFootDegreeFahrenheit`
 - Fix typo in plural form of several units #1347, #1351
 	- `TemperatureGradient.DegreesCelsiusPerMeter` 
 	- `Density.GramsPerDeciliter` 
