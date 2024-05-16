@@ -7,7 +7,7 @@ Before upgrading to a new major version, first upgrade to the latest minor versi
 The biggest change is removing support for `decimal` quantities and converting `Power`, `Information`, `BitRate` from `decimal` to `double`.
 The value holder type `QuantityValue` is replaced by `double`.
 
-The motivation was to remove a lot of complexity in the code base. Decimal was initially added for precision issues since fixed by storing both value and unit. Only `Information` still had any real benefit from `decimal`, to better represent `Bit` as an integer type and avoid rounding errors. 
+The motivation was to remove a lot of complexity in the code base. Decimal was initially added for precision issues, but this was later fixed by storing both value and unit. Only `Information` still had any real benefit from `decimal`, to better represent `Bit` as an integer type and avoid rounding errors. 
 
 If there is still enough demand for representing bits as an integer or avoiding rounding errors in `Information` and other quantities, then we can approach that in a simpler way like `TimeSpan.Ticks` vs `TimeSpan.TotalSeconds`. 
 
