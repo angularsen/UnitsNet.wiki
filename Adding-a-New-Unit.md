@@ -20,10 +20,11 @@ Sometimes we just have to say no, sorry! 😅 We simply want to avoid bloating t
 
 ### A quantity is a good fit to add, if it
 
-- [x] Is widely used.
-- [x] Has multiple units to convert between (e.g. `Length` has kilometer, feet, nanometer etc.)
+- [x] Is widely used, preferably across domains.
+- [x] Has multiple units to convert between (e.g. `Length` has kilometer, feet, nanometer etc.).
+- [x] Can convert to other quantities (e.g. `Length x Length = Area`).
 - [x] Can be represented by a `double` numeric value, integer values are not well supported and may suffer from precision errors.
-- [x] Is not [dimensionless/unitless](https://en.wikipedia.org/wiki/Dimensionless_quantity) (consider using `Ratio`)
+- [x] Is not [dimensionless/unitless](https://en.wikipedia.org/wiki/Dimensionless_quantity) (consider using `Ratio`).
 
 ### A unit is a good fit to add to a quantity, if it
 
