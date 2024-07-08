@@ -74,6 +74,7 @@ Prefer the most widely used abbreviation in the domain, but try to adapt to our 
 * Use `·` for products (`N·m` instead of `Nm`, `N*m` or `N.m`)
 * Use `/` over `⁻¹`, such as `km/h` and `J/(mol·K)`
 * Use `h` for hours, `min` for minutes and `s` for seconds (`m` is ambiguous with meters)
+* Use abbreviations defined by [SI Unit System](https://en.wikipedia.org/wiki/International_System_of_Units), such as `l` instead of `L` for liters
 * Use suffixes to distinguish variants of similar units, such as `gal (U.S.)` vs `gal (imp.)` for gallons
   * `(U.S.)` for United States
   * `(imp.)` for imperial / British units
