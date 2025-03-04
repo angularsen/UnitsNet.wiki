@@ -32,7 +32,12 @@ Sometimes we just have to say no, sorry! 😅 We simply want to avoid bloating t
 - [x] Can be converted to other units of the same quantity.
 - [x] The conversion function is well established without ambiguous competing standards.
 
-We have made some exceptions to these "rules" so [start a discussion with us](https://github.com/angularsen/UnitsNet/issues/new?assignees=&labels=enhancement&template=feature_request.md&title=) if you still think it belongs in the library.
+### A note on X-per-Y units
+
+There are extremely many variations of unit A over unit B, such as [LengthPerAngle](https://github.com/angularsen/UnitsNet/issues/1519).
+Generally speaking, we are less inclined to add these unless they are very common and not too domain specific.
+
+We have made some exceptions to all the above "rules" so [start a discussion with us](https://github.com/angularsen/UnitsNet/issues/new?assignees=&labels=enhancement&template=feature_request.md&title=) if you still think it belongs in the library.
 
 Ok, enough of that. Let's move on! 😃
 
