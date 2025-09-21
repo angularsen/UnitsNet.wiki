@@ -29,7 +29,7 @@ Sometimes we just have to say no, sorry! 😅 We simply want to avoid bloating t
 
 ### A unit is a good fit to add to a quantity, if it
 
-- [x] Is well documented and unambiguous, e.g. has a wiki page or found in unit converters
+- [x] Is well documented and unambiguous, e.g. has a wiki page or found in online unit converters
 - [x] Is widely used
 - [x] Can be converted to other units of the same quantity
 - [x] The conversion function is well established without ambiguous competing standards
