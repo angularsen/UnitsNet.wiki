@@ -46,7 +46,7 @@ Ok, enough of that. Let's move on! 😃
 ## Requirements
 In order to build and run tests locally you need to have some tools installed.
 
-* [`.NET 6 SDK`](https://dotnet.microsoft.com/download) to generate and build code
+* [`.NET 9 SDK`](https://dotnet.microsoft.com/download) to generate and build code
 
 ## Quick Summary of Steps
 
@@ -58,7 +58,7 @@ To add a quantity or a unit:
 - Run `generate-code.bat` file.
 - Specify test values for the new units in the generated test code.
 
-Easy peasy. Below are the detailed steps.
+Not too difficult. Below are the detailed steps.
 
 ## Detailed steps
 ### 1. Add or modify JSON file for a quantity class
@@ -71,6 +71,7 @@ Easy peasy. Below are the detailed steps.
 * Prefer `1e3` and `1e-5` notation instead of `1000` and `0.00001`
 * Prefer a constant if the conversion factor is finite and well known (`Inch FromUnitToBase: {x} * 2.54e-2`)
 * Prefer a calculation if the conversion factor is infinite (`PrinterPoint FromUnitToBase: ({x} / 72.27) * 2.54e-2`). If the calculation is not available, specify the most precise constant you can. `double` numeric type can represent [15-17 significant decimal digits](https://en.wikipedia.org/wiki/Double-precision_floating-point_format#IEEE_754_double-precision_binary_floating-point_format:_binary64)
+* Use exact constituent constants instead of pre-computed decimals — e.g. `{x} * 4.4482216152605 / 9.290304e-2` instead of `{x} * 47.880258980335840277`, so the physical constants remain visible and no precision is lost
 
 #### Abbreviation naming conventions
 
