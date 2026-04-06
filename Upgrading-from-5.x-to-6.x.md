@@ -40,7 +40,7 @@ If there is sufficient demand for supporting any number type like `float`, `deci
 
 #### Source incompatible
 
-None.
+- `IQuantity.UnitInfo` is now a interface default member on .NET5+, and may compete with any custom property implemented in third party quantities #1649
 
 #### Behavioral change
 
