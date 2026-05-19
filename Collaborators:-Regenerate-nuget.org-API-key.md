@@ -1,32 +1,9 @@
-Every year the nuget.org API keys expire and must be regenerated. A reminder email is sent out to the registered owners on nuget.org.
+# Collaborators: Regenerate nuget.org API Key
 
-- Log in to https://www.nuget.org/account/ApiKeys with an account that is admin of [UnitsNet organization](https://www.nuget.org/organization/UnitsNet)
-- Create or regenerate key with name `AppVeyor for UnitsNet project`
-  - Expires in: `365 days`
-  - Package owner: `UnitsNet`
-  - Select scopes: `Push > Push new packages and package versions`
-  - Select packages > Glob pattern: `*` to include all UnitsNet packages
-- Copy the API key
-- Encrypt the API key by pasting it into https://ci.appveyor.com/tools/encrypt (log in with account that is admin of UnitsNet project)
-- Update [appveyor.yml](https://github.com/angularsen/UnitsNet/blob/master/appveyor.yml#L74-L85) with the **ENCRYPTED** API key
-```
-deploy:
-- provider: NuGet
-  api_key:
-    secure: Bc59XzyBNSWbOvxFp8Fyv2v5TVs5NY/rFnz/BA1lA7A35qrS3Ngrc8YFe/zuSXfF
-  on:
-    branch: master
+> **This page has moved.**
+>
+> The content is now maintained in the repository under [`Docs/collaborators/regenerate-nuget-api-key.md`](https://github.com/angularsen/UnitsNet/blob/master/Docs/collaborators/regenerate-nuget-api-key.md).
 
-- provider: NuGet
-  api_key:
-    secure: Bc59XzyBNSWbOvxFp8Fyv2v5TVs5NY/rFnz/BA1lA7A35qrS3Ngrc8YFe/zuSXfF
-  on:
-    branch: release/*
-```
-- Commit and push to `master`, or go via pull request if you want some extra eyes on it
-- Bump nuget versions to test the new API key
-  - On `master` branch, run https://github.com/angularsen/UnitsNet/blob/master/Build/bump-version-UnitsNet-patch.bat
-  - Push the bumped version commits
-- Verify that within 20 minutes, the new [UnitsNet package](https://www.nuget.org/packages/UnitsNet/) version is out on nuget.org
-  - Monitor or troubleshoot the build at: https://ci.appveyor.com/project/angularsen/unitsnet/
-  - You will typically receive an email when the new package version is made available
+Please update your bookmarks. This wiki page is preserved as a pointer so external links continue to work.
+
+See the full documentation index at [Docs/README.md](https://github.com/angularsen/UnitsNet/blob/master/Docs/README.md).
